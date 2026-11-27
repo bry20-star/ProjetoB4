@@ -323,6 +323,8 @@ class CustomComboBox(tk.Frame):
 
         self.ent_Box.config(state=modo)
 
+        self.OnSelectItem(event=None)
+
     # -----------------------------------------------------------------------------\
 
     #----------------- Metodso pra sobre escrever ---------------------------/

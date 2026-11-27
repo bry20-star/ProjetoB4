@@ -35,7 +35,11 @@ class F_QuartoReserva(Form):
             FROM 
 
                 {tb.Quarto.tabela}
+
+            WHERE
         
+                {tb.Quarto.t_Status } != '{tb.Quarto.inativo["value"]}'
+
         """)
 
         for dado in dados:
@@ -57,15 +61,21 @@ class F_QuartoReserva(Form):
             FROM
 
                 { tb.Hospede.tabela }
+
+            WHERE
+
+                {tb.Hospede.t_Status} != '{tb.Hospede.inativo["value"]}'
+
         """)
 
         for dado in dados:
 
            self.cbb_HospResponsavel.AddItem({ dado[ tb.Hospede.t_Nome ] : dado[ tb.Hospede.n_Id ] })
-           self.cbb_Hosp.AddItem({ dado[ tb.Hospede.t_Nome ] : dado[ tb.Hospede.n_Id ] })
-        
+           
+           if not dado[tb.Hospede.n_IdReserva]:
 
-        self.list_Hops.append(self.cbb_HospResponsavel)
+                self.cbb_Hosp.AddItem({ dado[ tb.Hospede.t_Nome ] : dado[ tb.Hospede.n_Id ] })
+
         self.list_Hops.append(self.cbb_Hosp)
 
         self.btn_Confirmar.config(command= lambda:  self.Click_btn_Confirmar())
@@ -103,6 +113,10 @@ class F_QuartoReserva(Form):
             FROM 
                 
                 { tb.Hospede.tabela }
+
+            WHERE
+
+                {tb.Hospede.t_Status} != '{tb.Hospede.inativo["value"]}' and {tb.Hospede.n_IdReserva} IS NULL
 
         """)
 
@@ -213,7 +227,7 @@ class F_QuartoReserva(Form):
                 { tb.Hospede.tabela } as 'tbh' ON tbr.{ tb.Reservas.n_IdHosp } = tbh.{ tb.Hospede.n_Id },
                 { tb.Quarto.tabela } as 'tbq' ON tbr.{ tb.Reservas.n_IdQuarto } = tbq.{ tb.Quarto.n_Id }
 
-             WHERE tbr.{tb.Reservas.n_IdQuarto} = {self.cbb_NomeQuarto.itemAtual.value}
+             WHERE tbr.{tb.Reservas.n_IdQuarto} = {self.cbb_NomeQuarto.itemAtual.value} 
 
         """)
 
@@ -303,7 +317,6 @@ class F_QuartoReserva(Form):
                 tb.Reservas.t_Status: self.cbb_Status.itemAtual.value,
                 tb.Reservas.t_DataEntrda: datas[0],
                 tb.Reservas.t_DataSaida: datas[1],
-                tb.Reservas.n_QtdeHosp: len(self.list_Hops)
 
             }
 

@@ -1,6 +1,7 @@
 
 # Importações 
 
+from re import S
 import tkinter as tk
 from typing import TYPE_CHECKING
 from Forms.F_NovoHospede import F_NovoHospede
@@ -33,9 +34,12 @@ class Form():
         self.frm_Botoes = tk.Frame(self.frm_BarraLateral)
         self.frm_Conteudo = tk.Frame(self.pw_Panel)
 
+        # label
+
         self.lb_BSTitulo = tk.Label(self.frm_BarraSuperio)
         self.lb_FrameTitulo = tk.Label(self.frm_BarraSuperio)
         self.lb_Menu = tk.Label(self.frm_BarraLateral)
+        self.lb_LoginNome = tk.Label(self.frm_BarraSuperio)
 
         # frm_Home
       
@@ -248,6 +252,14 @@ class Form():
         Style.Label.Hide(self.lb_FrameTitulo)
 
         #
+        # lb_LoginNome
+        #
+
+        self.lb_LoginNome.config(font=Config.tema.fonteTitulo)
+        self.lb_LoginNome.pack(side="right", padx=5)
+        Style.Label.Hide(self.lb_LoginNome)
+
+        #
         # componentes multiplos - buttonsMenu
         #
 
@@ -343,7 +355,7 @@ class Form():
 
         self.btn_ExcluirHospede.config(text="Remover")
         self.btn_ExcluirHospede.pack(side="left", padx=10)
-        self.btn_ExcluirHospede.config(command=lambda: self.btn_ExcluirHospede_Click())
+        self.btn_ExcluirHospede.config(command=lambda: self.btn_RemoverHospede_Click())
         Style.Button.Hide(self.btn_ExcluirHospede)
 
         #
@@ -361,7 +373,7 @@ class Form():
         
         self.btn_ObsHospede.config(text="Observações")
         self.btn_ObsHospede.pack(side="left", padx=10)
-        self.btn_ObsHospede.config(command=lambda: self.FormAbrir_Click(F_HospedeObs))
+        self.btn_ObsHospede.config(command=lambda: self.btn_ObsHospede_Click())
         Style.Button.Hide(self.btn_ObsHospede)
 
         #
@@ -376,7 +388,7 @@ class Form():
         # cbb_Filtro
 
         self.cbb_FiltroHosp.pack(side="right", padx=12)
-
+        self.cbb_FiltroHosp.OnSelectItem = self.cbb_FiltroHosp_SelectItem
 
     #-----------------------------------------------------------------------------------------------------------------------\
 
@@ -560,6 +572,7 @@ class Form():
         #
 
         self.cbb_FiltroQuarto.ent_Box.config(width=16)
+        self.cbb_FiltroQuarto.OnSelectItem = self.cbb_FiltroQuarto_SelectItem
         self.cbb_FiltroQuarto.pack(side="left")
 
         #
@@ -596,7 +609,7 @@ class Form():
         self.flt_Quarto.config(bg=Config.tema.segundario)
         self.flt_Quarto.config(width=600)
         self.flt_Quarto.pack(fill="both", expand=True)
-        self.flt_Quarto.OnSelectItem = self.SelectItem_Quarto
+        self.flt_Quarto.On_SelectItem = self.SelectItem_Quarto
         Style.FrameList.Zebrado(self.flt_Quarto)
 
     #------------------------------------------------------------------------------------------------\
@@ -634,16 +647,11 @@ class Form():
         #
 
         self.ent_BuscarReserva.pack(side="left", padx=10)
+        self.ent_BuscarReserva.bind("<KeyRelease>", lambda event: self.KeyRelease_ent_BuscarReserva(event))
         self.ent_BuscarReserva.config(width=25)
         self.ent_BuscarReserva_text = "Buscar:"
         self.ent_BuscarReserva.insert(0, self.ent_BuscarReserva_text)
         Style.Entry.Bord(self.ent_BuscarReserva)
-
-        #
-        # cbb_FiltroReserva
-        #
-
-        self.cbb_FiltroReserva.pack(side="right", padx=10)
 
         #
         # btn_ReservaEditar
@@ -677,6 +685,14 @@ class Form():
         #
 
         self.flt_Reserva.pack(fill="both", expand=True)
+        Style.FrameList.Zebrado(self.flt_Reserva)
+
+        #
+        # cbb_FiltroReserva
+        #
+
+        self.cbb_FiltroReserva.pack(side="right", padx=10)
+        self.cbb_FiltroReserva.OnSelectItem = self.SelectItem_cbb_FiltroReserva
 
     #--------------------------------------------------------------------------------------------------------------\
 

@@ -7,6 +7,7 @@ from Styles.Comps.StyleLabel import StyleLabel
 from Styles.Comps.StyleEntry import StyleEntry
 from Styles.Comps.StyleNumericUpDown import StyleNumericUpDown
 from Styles.Comps.StyleFrameList import StyleFrameList
+from Styles.Comps.StyleText import StyleText
 
 #--------------- Style --------------------------------------------/
 
@@ -23,5 +24,7 @@ class Style():
     class NumericUpDown (StyleNumericUpDown): pass
 
     class FrameList (StyleFrameList): pass
+
+    class Text (StyleText): pass
 
 #----------------------------------------------\

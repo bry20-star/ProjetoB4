@@ -37,6 +37,8 @@ class Tabelas:
         t_TipoCobranca = "t_TipoCobranca"
         n_IdQuarto = "n_IdQuarto"
         n_IdReserva = "n_IdReserva"
+        t_Obs = "t_HospedeObs"
+        t_Status = "t_HospedeStatus"
 
         #----------------- Valores -----------------/
 
@@ -62,6 +64,27 @@ class Tabelas:
             "value":"A"
         }
 
+        # Status
+
+        status = {
+            
+            
+        }
+
+        ativo = {
+            
+            "view" : "Ativo",
+            "value" : "A"
+
+        }
+
+        inativo = {
+        
+            "view" : "Inativo", 
+            "value" : "I"
+
+        }
+
         #----------------------------------\
 
     #----------------------------------------------------\
@@ -78,7 +101,7 @@ class Tabelas:
 
         n_Id = "n_IdQuarto"
         t_Nome = "t_NameQuarto"
-        t_Estado = "t_EstadoQuarto"
+        t_Status = "t_EstadoQuarto"
         t_Tipo = "t_TipoQuarto"
         n_Cap = "n_CapQuarto"
         n_QtdeHosp = "n_QtdeHospede"
@@ -124,10 +147,24 @@ class Tabelas:
             
         }
 
-        bloqueado = {
+        manutencao = {
             
-            "view":"Bloqueado", 
-            "value":"B"
+            "view":"Manutenção", 
+            "value":"M"
+            
+        }
+
+        inativo = {
+            
+            "view":"Inativo", 
+            "value":"I"
+            
+        }
+
+        ativo = {
+            
+            "view":"Ativo",
+            "value":"A"
             
         }
 
@@ -177,8 +214,8 @@ class Tabelas:
 
         status = (
             
-            inativo,
-            ativo,
+            bloqueado,
+            bloqueado,
             bloqueado
 
         )

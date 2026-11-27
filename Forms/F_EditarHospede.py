@@ -53,6 +53,10 @@ class F_EditarHospede(Form):
 
 				{tb.Quarto.tabela}
 
+			WHERE 
+
+                {tb.Quarto.t_Status} != '{tb.Quarto.inativo["value"]}'
+
 		""")
 
 		for dado in dados:
@@ -164,9 +168,13 @@ class F_EditarHospede(Form):
 
                     {tb.Hospede.tabela} as 'tbh'
                     
-                INNER JOIN {tb.Quarto.tabela} as 'tbq' ON tbq.{tb.Quarto.n_Id} = tbh.{tb.Hospede.n_IdQuarto}
+                INNER JOIN 
+				
+					{tb.Quarto.tabela} as 'tbq' ON tbq.{tb.Quarto.n_Id} = tbh.{tb.Hospede.n_IdQuarto}
 
-				WHERE {tb.Hospede.n_Id} = {self.linhaAtual.dados[tb.Hospede.n_Id]}
+				WHERE
+
+					{tb.Hospede.n_Id} = {self.linhaAtual.dados[tb.Hospede.n_Id]}
                     
         """)
 

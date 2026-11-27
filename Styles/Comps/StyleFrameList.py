@@ -1,6 +1,7 @@
 
 # importações
 
+import tkinter as tk
 from Styles.Tema import Config
 from CustomComps.CustomComps import CustomComps as cc
 from Styles.StyleManager import StyleManager as sm
@@ -21,37 +22,143 @@ class StyleFrameList():
 
         sm.Registra(comp=flt, met=StyleFrameList.Zebrado)
 
+        flt.itemColor1 = tema.primario
+        flt.itemColor2 = tema.segundario
+        flt.padxItem = 0
+        flt.padyItem = 0
         flt.config(bg=tema.primario)
         flt.frm_Conteudo.config(bg=tema.primario)
         flt.frm_Coluna.config(bg=tema.segundario)
 
-        for colum in flt.listColunas:
+        flt.On_EnterItem = StyleFrameList.__Enter_Item  
+        flt.On_LeaveItem = StyleFrameList.__Leave_Item
+        flt.On_Button1_Item = StyleFrameList.__Button1_Item
+        flt.On_ClickExterno = StyleFrameList.__ClickExterno
+        flt.On_Button3_Item = StyleFrameList.__Button3_Item
+        flt.On_AtulizarLinha = StyleFrameList.__AtualizarLinhaZebrado
 
-            colum.config(
-
-                bg=tema.primario, 
-                fg=tema.texto,
-
-            )
-
-        for i,item in enumerate(flt.listLinhas):
-
-            cor = tema.primario if i % 2 else tema.segundario
-
-            item.config(bg=cor)
+    @staticmethod
+    def __AtualizarLinhaZebrado(flt: cc.FrameList):
             
-            item.bind("<Enter>", lambda event: item)
+        flt.canvas.update_idletasks()
 
-            for cell in item.list_cells:
+        i = 0
 
-                cell.config(bg=cor, fg=tema.texto)
+        for row in flt.listLinhas:
 
-    def __Enter_Item(self, event):
+            if not row: continue
 
-        if self["bg"] == self.tema.destaque: return
+            if not row.winfo_manager(): continue
 
+            cor = flt.itemColor1 if i % 2 else flt.itemColor2
 
+            row.cellCor = cor
 
-    #--------------------------------------------------------------------------------\
+            row.config(bg=cor)
 
-#-----------------------------------------------------------------------------------------------------------------------------\
+            for cell in row.list_cells:
+
+                cell.config(bg=cor)
+
+            i += 1
+
+    @staticmethod
+    def __ClickExterno(row: cc.FrameListItem):
+
+        if row:
+
+            row.config(bg=row.cellCor)
+
+            for cell in row.list_cells:
+
+                cell.config(bg=row.cellCor)
+
+    @staticmethod
+    def __Button3_Item(flt: cc.FrameList):
+        
+        tema = Config.tema
+
+        if flt.linhaAtual["bg"] == tema.destaque:
+
+            flt.linhaAtual.config(bg=tema.destaque)
+
+            for cell in flt.linhaAtual.list_cells:
+
+                cell.config(bg=tema.destaque)
+
+        else:
+
+            flt.linhaAtual.config(bg=flt.linhaAtual.cellCor)
+
+            for cell in flt.linhaAtual.list_cells:
+
+                cell.config(bg=flt.linhaAtual.cellCor)
+
+    @staticmethod
+    def __Button1_Item(flt: cc.FrameList):
+
+        tema = Config.tema
+
+        if flt.listLinhas != []:
+
+            for row in flt.listLinhas:
+
+                if row == flt.linhaAtual: continue
+
+                row.config(bg=row.cellCor)
+
+                for cell in row.list_cells:
+
+                    cell.config(bg=row.cellCor)
+
+        if flt.linhaAtual["bg"] == tema.destaque:
+
+            flt.linhaAtual.config(bg=tema.destaque)
+
+            for cell in flt.linhaAtual.list_cells:
+
+                cell.config(bg=tema.destaque)
+
+        else:
+
+            flt.linhaAtual.config(bg=flt.linhaAtual.cellCor)
+
+            for cell in flt.linhaAtual.list_cells:
+
+                cell.config(bg=flt.linhaAtual.cellCor)
+
+        if flt.linhaAnterio:
+
+            if flt.linhaAnterio != flt.linhaAtual:
+
+                flt.linhaAnterio.config(bg=flt.linhaAnterio.cellCor)
+
+                for cell in flt.linhaAnterio.list_cells:
+
+                    cell.config(bg= flt.linhaAnterio.cellCor)
+
+    @staticmethod
+    def __Enter_Item(row: cc.FrameListItem):
+
+        tema = Config.tema
+
+        if row["bg"] == tema.destaque: return
+
+        row.config(bg=tema.hover)
+
+        for cell in row.list_cells:
+
+            cell.config(bg=tema.hover)
+
+    @staticmethod
+    def __Leave_Item(row: cc.FrameListItem):
+
+        tema = Config.tema
+
+        if row["bg"] == tema.destaque: return
+
+        row.config(bg=row.cellCor)
+
+        for cell in row.list_cells:
+
+            cell.config(bg=row.cellCor)

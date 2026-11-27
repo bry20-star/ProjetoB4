@@ -28,7 +28,7 @@ class F_NovoQuarto(Form):
 		
 			tb.Quarto.disponivel["view"] : tb.Quarto.disponivel["value"],
 			tb.Quarto.oculpado["view"] : tb.Quarto.oculpado["value"],
-			tb.Quarto.bloqueado["view"] : tb.Quarto.bloqueado["value"]
+			tb.Quarto.manutencao["view"] : tb.Quarto.manutencao["value"]
 
 		})
 
@@ -104,7 +104,7 @@ class F_NovoQuarto(Form):
 			dados={
 			
 				tb.Quarto.t_Nome: self.ent_NomeQuarto.get().strip(),
-				tb.Quarto.t_Estado: self.cbb_StatusQuarto.itemAtual.value,
+				tb.Quarto.t_Status: self.cbb_StatusQuarto.itemAtual.value,
 				tb.Quarto.t_Tipo: self.cbb_TipoQuarto.itemAtual.value,
 				tb.Quarto.n_Cap: self.nud_CapQuarto._value
 
@@ -125,9 +125,9 @@ class F_NovoQuarto(Form):
 
                 CASE 
 
-                    WHEN {tb.Quarto.t_Estado} = '{tb.Quarto.disponivel["value"]}' THEN '{tb.Quarto.disponivel["view"]}'
-                    WHEN {tb.Quarto.t_Estado} = '{tb.Quarto.oculpado["value"]}' THEN '{tb.Quarto.oculpado["view"]}'
-                    WHEN {tb.Quarto.t_Estado} = '{tb.Quarto.bloqueado["value"]}' THEN '{tb.Quarto.bloqueado["view"]}'
+                    WHEN {tb.Quarto.t_Status} = '{tb.Quarto.disponivel["value"]}' THEN '{tb.Quarto.disponivel["view"]}'
+                    WHEN {tb.Quarto.t_Status} = '{tb.Quarto.oculpado["value"]}' THEN '{tb.Quarto.oculpado["view"]}'
+                    WHEN {tb.Quarto.t_Status} = '{tb.Quarto.manutencao["value"]}' THEN '{tb.Quarto.manutencao["view"]}'
 
                 END as 'estado'
 

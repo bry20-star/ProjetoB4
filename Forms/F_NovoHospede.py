@@ -34,6 +34,11 @@ class F_NovoHospede(Form):
             FROM
                 
                 {tb.Quarto.tabela}
+
+            WHERE 
+
+                {tb.Quarto.t_Status} != '{tb.Quarto.inativo["value"]}'
+
         """)
 
         for dado in dados:
@@ -41,7 +46,6 @@ class F_NovoHospede(Form):
             self.cbb_Quarto.AddItem({dado[tb.Quarto.t_Nome]:dado[tb.Quarto.n_Id]})
 
         self.F_Hosp.wait_window()
-        
 
     def Click_btn_Confirmar(self):
 
