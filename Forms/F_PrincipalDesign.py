@@ -66,6 +66,10 @@ class Form():
 
         self.lb_BuscarHospede = tk.Label(self.frm_HospedeBuscar)
 
+        # Entry - Hospede
+
+        self.ent_BuscarHospede = tk.Entry(self.frm_BuscarHospede)
+
         # Button - Hospede
 
         self.btn_BuscarHospede = tk.Button(self.frm_HospedeBuscar)
@@ -377,7 +381,7 @@ class Form():
         Style.Frame.Bord(self.frm_HospedesBotoes)
 
         #
-        # lb_HospedesPesquisa
+        # lb_BuscarHospede
         #
 
         self.lb_BuscarHospede.config(text="Pesquisa", font=Config.tema.fonte)
