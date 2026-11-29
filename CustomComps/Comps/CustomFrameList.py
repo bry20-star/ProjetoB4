@@ -213,6 +213,10 @@ class CustomFrameList(tk.Frame):
 
     #-------------------------- metodos externos -------------------------------/
 
+    def AtualizarLinhas(self):
+
+        self.On_AtulizarLinha(self)
+
     def AddColuna(self,*text):
 
         for i, collum in enumerate(text):

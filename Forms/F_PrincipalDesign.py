@@ -1,14 +1,13 @@
 
 # Importações 
 
-from re import S
 import tkinter as tk
 from typing import TYPE_CHECKING
 from Forms.F_NovoHospede import F_NovoHospede
 from Forms.F_HospedeObs import F_HospedeObs
 from Forms.F_EditarHospede import F_EditarHospede
 from Forms.F_NovoQuarto import F_NovoQuarto
-from Forms.F_QuartoReserva import F_QuartoReserva
+from Forms.F_NovaReserva import F_NovaReserva
 from Forms.F_EditarReserva import F_EditarReserva
 from Styles.Style import Style
 from Styles.Tema import Config
@@ -56,26 +55,26 @@ class Form():
         # Frame - Hospede
 
         self.frm_Hospedes = tk.Frame(self.frm_Conteudo)
-        self.frm_HospedagemBuscar = tk.Frame(self.frm_Hospedes)
+        self.frm_HospedeBuscar = tk.Frame(self.frm_Hospedes)
         self.frm_HospedesBotoes = tk.Frame(self.frm_Hospedes)
         
         # ComboBox - Hospede
 
-        self.cbb_FiltroHosp = cc.ComboBox(self.frm_HospedagemBuscar)
+        self.cbb_FiltroHosp = cc.ComboBox(self.frm_HospedeBuscar)
 
         # Label - Hospede
 
-        self.lb_BuscarHospede = tk.Label(self.frm_HospedagemBuscar)
+        self.lb_BuscarHospede = tk.Label(self.frm_HospedeBuscar)
 
         # Button - Hospede
 
-        self.btn_BuscarHospede = tk.Button(self.frm_HospedagemBuscar)
+        self.btn_BuscarHospede = tk.Button(self.frm_HospedeBuscar)
         self.btn_EditarHospede = tk.Button(self.frm_HospedesBotoes)
         self.btn_ExcluirHospede = tk.Button(self.frm_HospedesBotoes)
         self.btn_ObsHospede = tk.Button(self.frm_HospedesBotoes)
         self.btn_NovoHospede = tk.Button(self.frm_HospedesBotoes)
 
-        self.ent_BuscarHospede = tk.Entry(self.frm_HospedagemBuscar)
+        self.ent_BuscarHospede = tk.Entry(self.frm_HospedeBuscar)
 
         # Frame list - Hospede
 
@@ -360,13 +359,13 @@ class Form():
     #--------------------------------------------- Componentes Hospedes --------------------------------------------------------------------------------/
 
         #
-        # frm_HospedesPesquisa
+        # frm_HospedeBuscar
         #
 
-        self.frm_HospedagemBuscar.config(height=60)
-        self.frm_HospedagemBuscar.pack_propagate(False)
-        self.frm_HospedagemBuscar.pack(side="top", fill="x")
-        Style.Frame.Bord(self.frm_HospedagemBuscar)
+        self.frm_HospedeBuscar.config(height=60)
+        self.frm_HospedeBuscar.pack_propagate(False)
+        self.frm_HospedeBuscar.pack(side="top", fill="x")
+        Style.Frame.Bord(self.frm_HospedeBuscar)
 
         #
         # frm_HospedesBotoes
@@ -455,13 +454,6 @@ class Form():
     #-----------------------------------------------------------------------------------------------------------------------\
 
     #-------------------- Componentes Hospedagem ----------------------------------------------------------------------------------------------------------/
-
-        #
-        # frm_Hospedagem
-        #
-
-        self.frm_Hospedagem
-        Style.Frame.Base(self.frm_Hospedagem)
 
         #
         # frm_HospedagemBotoes
@@ -804,7 +796,7 @@ class Form():
         #
 
         self.btn_ReservaEditar.config(text="Editar")
-        self.btn_ReservaEditar.config(command=lambda: self.FormAbrir_Click(F_EditarReserva))
+        self.btn_ReservaEditar.config(command=lambda: self.Click_btn_ReservaEditar())
         self.btn_ReservaEditar.pack(side="left", padx=10)
         Style.Button.Hide(self.btn_ReservaEditar)
 
@@ -814,7 +806,7 @@ class Form():
 
         self.btn_ReservaRenomear.config(text="Remover")
         self.btn_ReservaRenomear.pack(side="left", padx=10)
-        self.btn_ReservaRenomear.config(command= lambda: self.Click_btn_ReservaExcluir())
+        self.btn_ReservaRenomear.config(command= lambda: self.Click_btn_ReservaRemover())
         Style.Button.Hide(self.btn_ReservaRenomear)
 
        
@@ -824,7 +816,7 @@ class Form():
 
         self.btn_ReservaNovo.config(text="Novo")
         self.btn_ReservaNovo.pack(side="left", padx=10)
-        self.btn_ReservaNovo.config(command= lambda: self.FormAbrir_Click(F_QuartoReserva))
+        self.btn_ReservaNovo.config(command= lambda: self.FormAbrir_Click(F_NovaReserva))
         Style.Button.Hide(self.btn_ReservaNovo)
 
         #

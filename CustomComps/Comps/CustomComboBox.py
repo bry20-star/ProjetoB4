@@ -310,16 +310,34 @@ class CustomComboBox(tk.Frame):
 
     def SetItem(self, value: str):
 
-        items = [i for i in self.list_Items if i.viewValue == value]
+        value = str(value)
+        item = None
 
-        if not items[0]: return
+        for i in self.list_Items:
+
+            if i.viewValue == value:
+
+                item = i
+                break
+
+        if not item:
+
+
+            for i in self.list_Items:
+
+                if str(i.value) == value:
+
+                    item = i
+                    break
+
+        if not item: return
 
         modo = self.ent_Box.cget("state")
         self.ent_Box.config(state="normal")
 
-        self.itemAtual = items[0]
+        self.itemAtual = item
         self.ent_Box.delete(0, tk.END)
-        self.ent_Box.insert(0, value)
+        self.ent_Box.insert(0, item.viewValue)
 
         self.ent_Box.config(state=modo)
 

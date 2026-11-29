@@ -19,31 +19,31 @@ class F_NovoHospede(Form):
 
         self.fp = fp
 
-        self.cbb_TipoCobranca.AddItem({
+   #      self.cbb_TipoCobranca.AddItem({
             
-            tb.Hospede.anual["view"] : tb.Hospede.anual["value"],
-			tb.Hospede.mensal["view"] : tb.Hospede.mensal["value"],
-			tb.Hospede.diaria["view"] : tb.Hospede.diaria["value"]
+   #          tb.Hospede.anual["view"] : tb.Hospede.anual["value"],
+			# tb.Hospede.mensal["view"] : tb.Hospede.mensal["value"],
+			# tb.Hospede.diaria["view"] : tb.Hospede.diaria["value"]
             
-        })
+   #      })
 
-        dados = Banco.DQL(f"""
+        # dados = Banco.DQL(f"""
         
-            SELECT *
+        #     SELECT *
             
-            FROM
+        #     FROM
                 
-                {tb.Quarto.tabela}
+        #         {tb.Quarto.tabela}
 
-            WHERE 
+        #     WHERE 
 
-                {tb.Quarto.t_Status} != '{tb.Quarto.inativo["value"]}'
+        #         {tb.Quarto.t_Status} != '{tb.Quarto.inativo["value"]}'
 
-        """)
+        # """)
 
-        for dado in dados:
+        # for dado in dados:
 
-            self.cbb_Quarto.AddItem({dado[tb.Quarto.t_Nome]:dado[tb.Quarto.n_Id]})
+        #     self.cbb_Quarto.AddItem({dado[tb.Quarto.t_Nome]:dado[tb.Quarto.n_Id]})
 
         self.F_Hosp.wait_window()
 
@@ -91,30 +91,30 @@ class F_NovoHospede(Form):
                 if ent.winfo_exists(): ent.focus_set()
                 return
 
-        # Campo Quarto
+        # # Campo Quarto
 
-        cbb = self.cbb_Quarto
+        # cbb = self.cbb_Quarto
 
-        if not cbb.ent_Box.get().strip():
+        # if not cbb.ent_Box.get().strip():
 
-            messagebox.showerror("Error Campo vazio", f"Campo {self.lb_Quarto.cget('text')} não pode está vazio")
-            if cbb.winfo_exists(): cbb.focus_set()
-            return
+        #     messagebox.showerror("Error Campo vazio", f"Campo {self.lb_Quarto.cget('text')} não pode está vazio")
+        #     if cbb.winfo_exists(): cbb.focus_set()
+        #     return
 
-        achou = False
+        # achou = False
 
-        for item in cbb.list_Items:
+        # for item in cbb.list_Items:
 
-            if cbb.ent_Box.get().strip().lower() == item.viewValue.lower():
+        #     if cbb.ent_Box.get().strip().lower() == item.viewValue.lower():
 
-                achou = True
-                break
+        #         achou = True
+        #         break
 
-        if not achou:
+        # if not achou:
 
-            messagebox.showerror("Quarto não encontrado", "Quarto não existi na lista")
-            if cbb.winfo_exists(): cbb.focus_set()
-            return
+        #     messagebox.showerror("Quarto não encontrado", "Quarto não existi na lista")
+        #     if cbb.winfo_exists(): cbb.focus_set()
+        #     return
 
         # Adicionando dados
 
@@ -125,31 +125,19 @@ class F_NovoHospede(Form):
             dados={
             
                 tb.Hospede.t_Nome : self.ent_NameHospede.get().strip(),
-                tb.Hospede.t_TipoCobranca : self.cbb_TipoCobranca.itemAtual.value,
-                tb.Hospede.n_IdQuarto : int(self.cbb_Quarto.itemAtual.value)
                 
             }            
         )
 
-        hosp = self.fp.flt_Hospede.AddItem(str(hospId), self.ent_NameHospede.get().strip(), self.cbb_TipoCobranca.itemAtual.viewValue, self.cbb_Quarto.itemAtual.viewValue)
+        hosp = self.fp.flt_Hospede.AddItem(str(hospId), self.ent_NameHospede.get().strip())
         
         dados = Banco.DQL(f"""
 
-            SELECT *,
-
-                CASE
-
-                    WHEN {tb.Hospede.t_TipoCobranca} = '{ tb.Hospede.anual["value"] }' THEN '{ tb.Hospede.anual["view"] }' 
-                    WHEN {tb.Hospede.t_TipoCobranca} = '{ tb.Hospede.mensal["value"] }' THEN '{ tb.Hospede.mensal["view"] }' 
-                    WHEN {tb.Hospede.t_TipoCobranca} = '{ tb.Hospede.diaria["value"] }' THEN '{ tb.Hospede.diaria["view"] }'
-                    
-                END as 'tipo'
+            SELECT *
                     
                 FROM 
 
                     {tb.Hospede.tabela} as 'tbh'
-                    
-                INNER JOIN {tb.Quarto.tabela} as 'tbq' ON tbq.{tb.Quarto.n_Id} = tbh.{tb.Hospede.n_IdQuarto}
 
                 WHERE  {tb.Hospede.n_Id} = {hospId}   
                     

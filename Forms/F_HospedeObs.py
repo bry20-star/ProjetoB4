@@ -55,21 +55,11 @@ class F_HospedeObs(Form):
 
         dados = Banco.DQL(f"""
 
-            SELECT *,
-
-                CASE
-
-                    WHEN {tb.Hospede.t_TipoCobranca} = '{ tb.Hospede.anual["value"] }' THEN '{ tb.Hospede.anual["view"] }'
-                    WHEN {tb.Hospede.t_TipoCobranca} = '{ tb.Hospede.mensal["value"] }' THEN '{ tb.Hospede.mensal["view"] }'
-                    WHEN {tb.Hospede.t_TipoCobranca} = '{ tb.Hospede.diaria["value"] }' THEN '{ tb.Hospede.diaria["view"] }'
-                    
-                END as 'tipo'
+            SELECT *
                     
                 FROM 
 
                     {tb.Hospede.tabela} as 'tbh'
-                    
-                INNER JOIN {tb.Quarto.tabela} as 'tbq' ON tbq.{tb.Quarto.n_Id} = tbh.{tb.Hospede.n_IdQuarto}
 
 				WHERE {tb.Hospede.n_Id} = {self.itemAtual.dados[tb.Hospede.n_Id]}
                     

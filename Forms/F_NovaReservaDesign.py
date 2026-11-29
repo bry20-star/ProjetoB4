@@ -17,17 +17,15 @@ class Form():
 
         self.frm_Conteudo = tk.Frame(self.F_Reserva)
         self.frm_NomeQuarto = tk.Frame(self.frm_Conteudo)
-        self.frm_Status = tk.Frame(self.frm_Conteudo)
         self.frm_Data = tk.Frame(self.frm_Conteudo)
         self.frm_HospResponsavel = tk.Frame(self.frm_Conteudo)
         self.frm_Hosps = tk.Frame(self.frm_Conteudo)
-        self.frm_CardHosp = tk.Frame(self.frm_Hosps)
-        self.frm_HospsButton = tk.Frame(self.frm_CardHosp)
+        self.frm_CardHosp = None
+        self.frm_HospsButton = None
 
         # Label
 
         self.lb_NomeQuarto = tk.Label(self.frm_NomeQuarto)
-        self.lb_Status = tk.Label(self.frm_Status)
         self.lb_Data = tk.Label(self.frm_Data)
         self.lb_HospResponsavel = tk.Label(self.frm_HospResponsavel)
         self.lb_Hosps = tk.Label(self.frm_Hosps)
@@ -39,14 +37,13 @@ class Form():
         # ComboBox
 
         self.cbb_NomeQuarto = cc.ComboBox(self.frm_NomeQuarto)
-        self.cbb_Status = cc.ComboBox(self.frm_Status)
         self.cbb_HospResponsavel = cc.ComboBox(self.frm_HospResponsavel)
-        self.cbb_Hosp = cc.ComboBox(self.frm_CardHosp)
+        self.cbb_Hosp = None
 
         # Button
 
         self.btn_Confirmar = tk.Button(self.frm_Conteudo)
-        self.btn_AddHosp = tk.Button(self.frm_HospsButton)
+        self.btn_AddHosp = tk.Button(self.frm_Hosps)
        
     #------------------------- Componente Janela --------------------------------------------------/
         
@@ -58,22 +55,12 @@ class Form():
         Style.Frame.Base(self.frm_Conteudo)
 
         #
-        # frm_HospsButton
-        #
-
-        self.frm_HospsButton.config(width=30)
-        self.frm_HospsButton.pack(side="right", fill="y", padx=(10,0))
-        self.frm_HospsButton.pack_propagate(False)
-        Style.Frame.Base(self.frm_HospsButton)
-
-        #
         # Componentes Multiplos - Frames
         #
         
         list_frm = (
             
             self.frm_NomeQuarto, 
-            self.frm_Status,
             self.frm_Data, 
             self.frm_HospResponsavel,
             self.frm_Hosps
@@ -94,7 +81,6 @@ class Form():
             
             ("Quarto", self.lb_NomeQuarto),
             ("Data", self.lb_Data),
-            ("Status", self.lb_Status),
             ("Hóspede Responsavel", self.lb_HospResponsavel),
             ("Hóspedes", self.lb_Hosps)
 
@@ -113,10 +99,9 @@ class Form():
         list_comps = (
             
             ("", self.cbb_NomeQuarto), 
-            ("", self.cbb_Status),
             ("", self.tbm_Data),
             ("", self.cbb_HospResponsavel),
-            ("", self.frm_CardHosp),
+
         )
 
         for txt, comp in list_comps:
@@ -146,19 +131,13 @@ class Form():
         self.btn_Confirmar.config(text="Confirmar")
         self.btn_Confirmar.pack(fill="both", expand=True)
         Style.Button.Hide(self.btn_Confirmar)
-        
-        #
-        # cbb_Hosp
-        #
-
-        self.cbb_Hosp.pack(side="left")
 
         #
         # btn_AddHosp
         #
 
         self.btn_AddHosp.config(text="Add")
-        self.btn_AddHosp.pack(fill="both", expand=True)
+        self.btn_AddHosp.pack(side="bottom", fill="x", expand=True)
         Style.Button.Flat(self.btn_AddHosp)
 
         #

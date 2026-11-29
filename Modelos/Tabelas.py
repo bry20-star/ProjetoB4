@@ -32,37 +32,11 @@ class Tabelas:
         # culunas
 
         n_Id = "n_IdHospede"
-        t_Conta = "t_NameHospede"
         t_Nome = "t_NameHospede"
-        t_TipoCobranca = "t_TipoCobranca"
-        n_IdQuarto = "n_IdQuarto"
-        n_IdReserva = "n_IdReserva"
         t_Obs = "t_HospedeObs"
         t_Status = "t_HospedeStatus"
 
         #----------------- Valores -----------------/
-
-        # Tipo Conbrança
-
-        diaria = {
-            
-            "view":"Diaria",
-            "value":"D"
-            
-        }
-
-        mensal = {
-        
-            "view":"Mensal",
-            "value":"M"
-            
-        }
-
-        anual = {
-            
-            "view":"Anual",
-            "value":"A"
-        }
 
         # Status
 
@@ -101,10 +75,9 @@ class Tabelas:
 
         n_Id = "n_IdQuarto"
         t_Nome = "t_NameQuarto"
-        t_Status = "t_EstadoQuarto"
+        t_Status = "t_StatusQuarto"
         t_Tipo = "t_TipoQuarto"
         n_Cap = "n_CapQuarto"
-        n_QtdeHosp = "n_QtdeHospede"
 
         #----------- valores --------------------/
 
@@ -183,7 +156,6 @@ class Tabelas:
         # campos
 
         n_Id = "n_IdReserva"
-        n_IdHosp = "n_IdHospedeResponsavel"
         n_IdQuarto = "n_IdQuarto"
         t_DataEntrda = "t_DataEntrada"
         t_DataSaida = "t_DataSaida"
@@ -219,6 +191,22 @@ class Tabelas:
             bloqueado
 
         )
+
+    #-----------------------------------------------------------------------\
+
+    #----------------------- HospedesReservas ----------------------------------------------/
+
+    class HospedesReservas:
+        
+        # tabela
+
+        tabela = "tb_HospedesReservas"
+
+        # campos
+
+        n_IdReserva = "n_IdReserva"
+        n_IdHosp = "n_IdHospede"
+        b_Reseponsavel = "b_HospedeResponsavel"
 
     #-----------------------------------------------------------------------\
 

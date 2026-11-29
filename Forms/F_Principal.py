@@ -1,13 +1,11 @@
 
 # importações 
 
-from re import S
-from tkinter.ttk import Style
-
 from Banco.Banco import Banco
 from Forms.F_PrincipalDesign import Form
 from Forms.F_EditarHospede import F_EditarHospede
 from Forms.F_HospedeObs import F_HospedeObs
+from Forms.F_EditarReserva import F_EditarReserva
 from Forms.F_Login import F_Login
 from Modelos.Login import Login
 import tkinter as tk
@@ -30,47 +28,35 @@ class F_principal(Form):
 
         else:
 
-            self.lb_LoginNome.config(text="Logar")
+            self.lb_LoginNome.config(text="Login - ---")
 
         self.itemAtualQuarto = None
 
         # Frame Hospedes
 
-        self.flt_Hospede.AddColuna("ID", "Hóspede", "Tipo Cobrança", "Quarto")
+        self.flt_Hospede.AddColuna("ID", "Hóspede")
 
         dados = Banco.DQL(f"""
 
-            SELECT *,
-
-                    CASE
-
-                        WHEN {tb.Hospede.t_TipoCobranca} = '{ tb.Hospede.anual["value"] }' THEN '{ tb.Hospede.anual["view"] }' 
-                        WHEN {tb.Hospede.t_TipoCobranca} = '{ tb.Hospede.mensal["value"] }' THEN '{ tb.Hospede.mensal["view"] }' 
-                        WHEN {tb.Hospede.t_TipoCobranca} = '{ tb.Hospede.diaria["value"] }' THEN '{ tb.Hospede.diaria["view"] }'
-                    
-                    END as 'tipo'
+            SELECT *
                     
             FROM 
 
                 {tb.Hospede.tabela} as 'tbh'
-                    
-            INNER JOIN {tb.Quarto.tabela} as 'tbq' ON tbq.{tb.Quarto.n_Id} = tbh.{tb.Hospede.n_IdQuarto}
                
             WHERE
 
-                tbh.{ tb.Hospede.t_Status} != '{tb.Hospede.inativo["value"] }'
+                tbh.{ tb.Hospede.t_Status} != '{tb.Hospede.inativo["value"]}'
 
         """)
 
         for i, dado in  enumerate(dados):
 
-            self.flt_Hospede.AddItem(dado[tb.Hospede.n_Id], dado[tb.Hospede.t_Nome], dado["Tipo"], dado[tb.Quarto.t_Nome])
+            self.flt_Hospede.AddItem(dado[tb.Hospede.n_Id], dado[tb.Hospede.t_Nome])
             self.flt_Hospede.listLinhas[i].dados = dado
 
         self.flt_Hospede.SetColuna(colunaId=0, peso=1)
         self.flt_Hospede.SetColuna(colunaId=1, peso=3)
-        self.flt_Hospede.SetColuna(colunaId=2, peso=1)
-        self.flt_Hospede.SetColuna(colunaId=3, peso=1)
 
         self.cbb_FiltroHosp.ent_Box.config(state="readonly")
 
@@ -151,7 +137,7 @@ class F_principal(Form):
 
         self.flt_Reserva.AddColuna("ID", "Quarto", "Entrda", "Saída", "Hóspede")
 
-        dados = Banco.DQL(f"""
+        reservas = Banco.DQL(f"""
         
             SELECT *
             
@@ -161,7 +147,6 @@ class F_principal(Form):
 
             INNER JOIN
 
-                { tb.Hospede.tabela } as 'tbh' ON tbr.{ tb.Reservas.n_IdHosp } = tbh.{ tb.Hospede.n_Id },
                 { tb.Quarto.tabela } as 'tbq' ON tbr.{ tb.Reservas.n_IdQuarto } = tbq.{ tb.Quarto.n_Id }
 
             WHERE
@@ -171,17 +156,35 @@ class F_principal(Form):
         """)
 
 
-        for dado in dados:
+        for reserva in reservas:
+
+            hosp = Banco.DQL(f""" 
+            
+                SELECT *
+
+                FROM {tb.HospedesReservas.tabela} as tbhr
+
+                INNER JOIN {tb.Hospede.tabela} as tbh ON tbh.{tb.Hospede.n_Id} = tbhr.{tb.HospedesReservas.n_IdHosp}
+
+                WHERE tbhr.{tb.HospedesReservas.n_IdReserva} = {reserva[tb.Reservas.n_Id]}
+
+            """)
+
+            hospNome = "---"
+
+            if hosp:
+
+                hospNome = hosp[0][tb.Hospede.t_Nome]
 
             self.flt_Reserva.AddItem(
                 
-                dado[ tb.Reservas.n_Id ],
-                dado[ tb.Quarto.t_Nome ],
-                dado[ tb.Reservas.t_DataEntrda ],
-                dado[ tb.Reservas.t_DataSaida ],
-                dado[ tb.Hospede.t_Nome ]
+                reserva[ tb.Reservas.n_Id ],
+                reserva[ tb.Quarto.t_Nome ],
+                reserva[ tb.Reservas.t_DataEntrda ],
+                reserva[ tb.Reservas.t_DataSaida ],
+                hospNome
 
-            ).dados = dado
+            ).dados = reserva
 
         # Combo box
 
@@ -287,21 +290,11 @@ class F_principal(Form):
 
             dados = Banco.DQL(f"""
 
-                SELECT *,
-
-                    CASE
-
-                        WHEN {tb.Hospede.t_TipoCobranca} = '{ tb.Hospede.anual["value"] }' THEN '{ tb.Hospede.anual["view"] }'
-                        WHEN {tb.Hospede.t_TipoCobranca} = '{ tb.Hospede.mensal["value"] }' THEN '{ tb.Hospede.mensal["view"] }'
-                        WHEN {tb.Hospede.t_TipoCobranca} = '{ tb.Hospede.diaria["value"] }' THEN '{ tb.Hospede.diaria["view"] }'
-                    
-                    END as 'tipo'
+                SELECT *
                     
                     FROM 
 
                         {tb.Hospede.tabela} as 'tbh'
-                    
-                    INNER JOIN {tb.Quarto.tabela} as 'tbq' ON tbq.{tb.Quarto.n_Id} = tbh.{tb.Hospede.n_IdQuarto}
 
 				    WHERE {tb.Hospede.n_Id} = {hosp.dados[tb.Hospede.n_Id]}
                     
@@ -310,6 +303,8 @@ class F_principal(Form):
             hosp.dados = dados[0]
 
             self.flt_Hospede.RemoveItem(hosp)
+
+        self.flt_Hospede.AtualizarLinhas()
 
             # self.cbb_FiltroHosp_SelectItem(event=None)
             
@@ -325,15 +320,17 @@ class F_principal(Form):
 
                 item.pack(fill="x", expand=True)
             
-            return
+        else:
 
-        for item in self.flt_Hospede.listLinhas:
+            for item in self.flt_Hospede.listLinhas:
 
-            item.pack(fill="x", expand=True)
+                item.pack(fill="x", expand=True)
 
-            if not self.ent_BuscarHospede.get().lower() in str(item.dados[tb.Hospede.t_Nome]).lower():
+                if not self.ent_BuscarHospede.get().lower() in str(item.dados[tb.Hospede.t_Nome]).lower():
 
-                item.pack_forget()
+                    item.pack_forget()
+
+        self.flt_Hospede.AtualizarLinhas()
 
     #----------------------------------------------------------------------------------------------------------\
 
@@ -382,36 +379,26 @@ class F_principal(Form):
 
         quarto = Banco.DQL(f"""
         
-            SELECT *,
-
-                count(tbh.{tb.Hospede.n_Id}) as qtde
+            SELECT *
 
             FROM
 
                 { tb.Quarto.tabela } as tbq
 
-            INNER JOIN
-           
-                { tb.Hospede.tabela } as tbh ON tbh.{ tb.Hospede.n_IdQuarto } = tbq.{tb.Quarto.n_Id}
-
-            WHERE
-
-                tbh.{tb.Hospede.n_IdQuarto} = {item.dados[ tb.Quarto.n_Id ]}
-
         """)
 
-        if quarto[0]["qtde"] > item.dados[tb.Quarto.n_Cap]:
+        # if quarto[0]["qtde"] > item.dados[tb.Quarto.n_Cap]:
 
-            messagebox.showerror("Error", f"Esse quarto tem hóspedes além da capacidade - {quarto[0]['qtde']}")
-            return
+        #     messagebox.showerror("Error", f"Esse quarto tem hóspedes além da capacidade - {quarto[0]['qtde']}")
+        #     return
 
-        if  quarto[0]["qtde"] == 0:
+        # if  quarto[0]["qtde"] == 0:
 
-            self.nud_QuartoCap.SetValueMin(1)
+        #     self.nud_QuartoCap.SetValueMin(1)
 
-        else:
+        # else:
 
-            self.nud_QuartoCap.SetValueMin(quarto[0]["qtde"])
+        #     self.nud_QuartoCap.SetValueMin(quarto[0]["qtde"])
 
         self.nud_QuartoCap.SetValue(item.dados[tb.Quarto.n_Cap])
 
@@ -429,6 +416,8 @@ class F_principal(Form):
 
                 item.pack(fill="x", expand=True)
 
+        self.flt_Quarto.AtualizarLinhas()
+
     def Click_btn_RemoverQuarto(self):
 
         if not self.itemAtualQuarto:
@@ -437,15 +426,6 @@ class F_principal(Form):
             return
 
         if not messagebox.askyesno("Excluir Quarto", "Deseja Remover esses quartos?"): return
-
-        for hosp in self.flt_Hospede.listLinhas:
-
-            for quarto in self.flt_Quarto.listSelectLinhas:
-
-                if hosp.dados[tb.Quarto.n_Id] == quarto.dados[tb.Quarto.n_Id]:
-                
-                    messagebox.showerror(f"não foi possivel Remover o quarto", f"Existem hóspedes hospedados nesse quarto ({quarto.dados[tb.Quarto.t_Nome]})")
-                    return
 
         for quarto in list(self.flt_Quarto.listSelectLinhas):
 
@@ -582,17 +562,25 @@ class F_principal(Form):
 
         self.itemAtualQuarto.dados = dados[0]
 
-        for item in self.flt_Hospede.listLinhas:
-           
-            if item.dados[tb.Hospede.n_IdQuarto] == int(self.ent_QuartoId.get()):
-
-                item.list_cells[3].config(text=self.ent_QuartoNome.get().strip())
-
         messagebox.showinfo("Salvor", "Quarto salvor com sucesso")
 
     #--------------------------------------------------------------------------------------------------------------------\
 
     #--------------------- frame Reservas --------------------------------------------------------------------------------------------------------------------------/
+
+    def Click_btn_ReservaEditar(self):
+
+        if not self.flt_Reserva.linhaAtual:
+
+            messagebox.showerror("Erro", "Nenhuma Reserva selecionada")
+            return
+
+        if len(self.flt_Reserva.listSelectLinhas) > 1:
+
+            messagebox.showerror("Error", "Não pode editar com mais de uma reserva selecionada")
+            return
+
+        self.FormAbrir_Click(F_EditarReserva)
 
     def SelectItem_cbb_FiltroReserva(self, event):
 
@@ -628,11 +616,13 @@ class F_principal(Form):
 
             item.pack(fill="x", expand=True)
 
-            if not buscar in str(item.dados[tb.Hospede.t_Nome]).replace(" ","").lower():
+            if not buscar in str(item.list_cells[4].cget("text")).replace(" ","").lower():
 
                 item.pack_forget()
 
-    def Click_btn_ReservaExcluir(self):
+        self.flt_Reserva.AtualizarLinhas()
+
+    def Click_btn_ReservaRemover(self):
 
         # vericações
 
