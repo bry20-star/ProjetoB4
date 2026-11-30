@@ -22,8 +22,10 @@ class CustomFrameList(tk.Frame):
         self.padxItem = pdxItem
         self.frm_Coluna_bg = Config.tema.segundario
         self.lb_Coluna_bg = Config.tema.primario
-        self.ItemColor1 = Config.tema.primario
-        self.ItemColor2 = Config.tema.segundario
+        self.itemColor1 = Config.tema.primario
+        self.itemColor2 = Config.tema.segundario
+        self.itemCellClickColor = "red"
+
         self.linhaAtual: CustomFrameListItem = None
         self.linhaAnterio: CustomFrameListItem = None
 
@@ -35,7 +37,7 @@ class CustomFrameList(tk.Frame):
 
         # frame scrollbar
 
-        self.frm_Scrollbar = tk.Frame(self, bg=self.ItemColor1)
+        self.frm_Scrollbar = tk.Frame(self, bg=self.itemColor1)
         self.frm_Scrollbar.config(width=1)
         self.frm_Scrollbar.pack_propagate(False)
         self.frm_Scrollbar.pack(side="right", fill="y")
@@ -64,18 +66,28 @@ class CustomFrameList(tk.Frame):
 
         # frame conteudo
 
-        self.frm_Conteudo = tk.Frame(self.canvas, bg=self.ItemColor1, height=0)
+        self.frm_Conteudo = tk.Frame(self.canvas, bg=self.itemColor1, height=0)
         self.frm_Conteudo.bind("<Configure>", lambda event: self._AtualizarCanvas(event))
 
         self.canvas_window = self.canvas.create_window(0, 0, window=self.frm_Conteudo, anchor="nw")
 
-    #--------------------- metodos pra sobreescrever -----------------/
+    #--------------------- metodos pra sobreescrever --------------------------------/
 
-    def OnSelectItem(self, event):
+    def On_SelectItem(self, event): pass
 
-        pass
+    def On_EnterItem(self, row): pass
 
-    #--------------------\
+    def On_LeaveItem(self, row): pass
+
+    def On_Button1_Item(self, flt): pass
+
+    def On_Button3_Item(self, flt): pass
+
+    def On_ClickExterno(self, row): pass
+
+    def On_AtulizarLinha(self, flt): pass
+
+    #--------------------------------------------\
 
     #-------------------------- Metodos Internos -----------------------------------/
 
@@ -91,10 +103,13 @@ class CustomFrameList(tk.Frame):
         if isinstance(event.widget, CustomFrameListItemCell): return
         if isinstance(event.widget, tk.Button): return
 
+        self.On_ClickExterno(self.linhaAtual)
+
         if self.linhaAtual:
 
             self.linhaAtual.config(bg=self.linhaAtual.cellCor)
             self.linhaAtual = None
+
 
     def _AtualizarCanvas(self, event):
 
@@ -141,13 +156,15 @@ class CustomFrameList(tk.Frame):
 
             self.listSelectLinhas.remove(self.linhaAtual)
             self.linhaAtual.config(bg= self.linhaAtual.cellCor)
+            self.On_Button3_Item(self)
 
        else:
 
             self.listSelectLinhas.append(self.linhaAtual)
             self.linhaAtual.config(bg=Config.tema.destaque)
+            self.On_Button3_Item(self)
 
-       self.OnSelectItem(event)
+       self.On_SelectItem(event)
 
     def _SelectItem(self, event):
 
@@ -157,7 +174,7 @@ class CustomFrameList(tk.Frame):
 
             for linha in self.listSelectLinhas:
 
-                linha.config(bg= linha.cellCor)
+                linha.config(bg=linha.cellCor)
 
             self.listSelectLinhas.clear()
 
@@ -177,7 +194,6 @@ class CustomFrameList(tk.Frame):
 
         self.linhaAtual = linha
 
-
         if self.listSelectLinhas.__contains__(linha):
 
             self.listSelectLinhas.remove(self.linhaAtual)
@@ -190,11 +206,16 @@ class CustomFrameList(tk.Frame):
 
         self.canvas.update_idletasks()
 
-        self.OnSelectItem(event)
+        self.On_SelectItem(event)
+        self.On_Button1_Item(self)
 
     #--------------------------------------------------\
 
     #-------------------------- metodos externos -------------------------------/
+
+    def AtualizarLinhas(self):
+
+        self.On_AtulizarLinha(self)
 
     def AddColuna(self,*text):
 
@@ -251,6 +272,8 @@ class CustomFrameList(tk.Frame):
 
         item.destroy()
 
+        self.On_AtulizarLinha(self)
+
     def GetItem(self, idItem):
 
         if not isinstance(idItem, int): raise TypeError("parammetro com typo errador")
@@ -273,7 +296,7 @@ class CustomFrameListItem(tk.Frame):
 
         self.list_cells: list[CustomFrameListItemCell] = []
         self.frm_list = flt
-        self.cellCor = flt.ItemColor1 if len(flt.listLinhas) % 2 else flt.ItemColor2
+        self.cellCor = flt.itemColor1 if len(flt.listLinhas) % 2 else flt.itemColor2
         self.config(bg=self.cellCor)
         self.dados = None
 
@@ -295,17 +318,25 @@ class CustomFrameListItem(tk.Frame):
     
     #--------------------- metodos internos -------------------------------/
 
-    def __Leave(self, event):
+    def __Leave(self: "CustomFrameListItem", event):
 
         if self["bg"] == Config.tema.destaque: return
 
         self.config(bg=self.cellCor)
-    
+
+        if self.frm_list.On_LeaveItem:
+
+            self.frm_list.On_LeaveItem(self)
+
     def __Enter(self, event):
 
         if self["bg"] == Config.tema.destaque: return
 
         self.config(bg=Config.tema.hover)
+
+        if self.frm_list.On_EnterItem:
+
+            self.frm_list.On_EnterItem(self)
 
     #----------------------------------------------------\
 

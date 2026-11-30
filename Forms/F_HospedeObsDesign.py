@@ -10,7 +10,7 @@ from Styles.Tema import Config
 
 class Form:
 
-    def InicializarComponentes(self,master):
+    def InicializarComponentes(self, master):
 
         # Janela
 
@@ -31,7 +31,7 @@ class Form:
 
         # Button
 
-        self.btn_HospObs = tk.Button(self.frm_Conteudo)
+        self.btn_Salvar = tk.Button(self.frm_Conteudo)
         
     #------------------------- Componente Janela --------------------------------------------------/
 
@@ -57,15 +57,16 @@ class Form:
 
         self.txt_HospObs.config(width= 200, height=14)
         self.txt_HospObs.pack(anchor="w")
-        
+        Style.Text.Flat(self.txt_HospObs)
 
         #
-        # btn_SalvarObs
+        # btn_Salvar
         #
 
-        self.btn_HospObs.config(text="Salvar", height=3)
-        self.btn_HospObs.pack(side="bottom")
-        Style.Button.Hide(self.btn_HospObs)
+        self.btn_Salvar.config(text="Salvar", height=3)
+        self.btn_Salvar.config(command= lambda: self.btn_Salvar_Click())
+        self.btn_Salvar.pack(side="bottom")
+        Style.Button.Hide(self.btn_Salvar)
 
         #
         # F_HospObs

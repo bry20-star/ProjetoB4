@@ -17,7 +17,7 @@ if TYPE_CHECKING:
     
     from Forms.F_Principal import F_principal
 
-class F_NovaReservaDesign(Form):
+class F_NovaReserva(Form):
 
     def __init__(self, master, fp: "F_principal"):
        
@@ -35,38 +35,36 @@ class F_NovaReservaDesign(Form):
             FROM 
 
                 {tb.Quarto.tabela}
+
+            WHERE
         
+                {tb.Quarto.t_Status } != '{tb.Quarto.inativo["value"]}'
+
         """)
 
         for dado in dados:
 
             self.cbb_NomeQuarto.AddItem({ dado[tb.Quarto.t_Nome] : dado[tb.Quarto.n_Id] })
 
-        # comboBox Status
-
-        self.cbb_Status.ent_Box.config(state="readonly")
-
-        for item in tb.Reservas.status:
-
-            self.cbb_Status.AddItem({ item["view"] : item["value"]})
-
-        dados = Banco.DQL(f"""
+        hosps = Banco.DQL(f"""
         
             SELECT * 
 
             FROM
 
                 { tb.Hospede.tabela }
+
+            WHERE
+
+                {tb.Hospede.t_Status} != '{tb.Hospede.inativo["value"]}'
+
         """)
 
-        for dado in dados:
+        for hosp in hosps:
 
-           self.cbb_HospResponsavel.AddItem({ dado[ tb.Hospede.t_Nome ] : dado[ tb.Hospede.n_Id ] })
-           self.cbb_Hosp.AddItem({ dado[ tb.Hospede.t_Nome ] : dado[ tb.Hospede.n_Id ] })
-        
+           self.cbb_HospResponsavel.AddItem({ hosp[ tb.Hospede.t_Nome ] : hosp[ tb.Hospede.n_Id ] })
 
         self.list_Hops.append(self.cbb_HospResponsavel)
-        self.list_Hops.append(self.cbb_Hosp)
 
         self.btn_Confirmar.config(command= lambda:  self.Click_btn_Confirmar())
         self.btn_AddHosp.config(command= lambda: self.Click_btn_AddHosp())
@@ -74,6 +72,25 @@ class F_NovaReservaDesign(Form):
         self.F_Reserva.wait_window()
 
     #------------------------------ metodos ------------------------------------------------------------------------------------------------/
+
+    def Click_btn_RemoverHosp(self, frm: tk.Frame, cbb):
+
+        if cbb in self.list_Hops:
+
+            self.list_Hops.remove(cbb)
+
+        frm.destroy()
+        
+        if not self.btn_AddHosp.winfo_manager():
+
+            self.btn_AddHosp.pack(side="bottom", fill="x")
+
+        self.altura -= 25
+
+        x = (self.F_Reserva.winfo_screenwidth() - self.lagura)//2
+        y = (self.F_Reserva.winfo_screenheight() - self.altura)//2
+
+        self.F_Reserva.geometry(f"{self.lagura}x{self.altura}+{x}+{y}")
 
     def Click_btn_AddHosp(self):
 
@@ -85,14 +102,12 @@ class F_NovaReservaDesign(Form):
 
         )
 
-        self.btn_AddHosp.forget()
+        self.frm_CardHosp = tk.Frame(self.frm_Hosps)
+        self.frm_CardHosp.pack(anchor="w", padx=5, pady=(0, 5))
+        Style.Frame.Base(self.frm_CardHosp)
 
-        frm = tk.Frame(self.frm_Hosps)
-        frm.pack(anchor="w", padx=5, pady=(0, 5))
-        Style.Frame.Base(frm)
-
-        cbb = cc.ComboBox(frm)
-        cbb.pack(side="left")
+        self.cbb_Hosp = cc.ComboBox(self.frm_CardHosp)
+        self.cbb_Hosp.pack(side="left")
 
         # imcorporando ccb
 
@@ -100,34 +115,33 @@ class F_NovaReservaDesign(Form):
         
             SELECT *
                     
-            FROM 
-                
-                { tb.Hospede.tabela }
+            FROM {tb.Hospede.tabela}
+
+            WHERE {tb.Hospede.t_Status} != '{tb.Hospede.inativo["value"]}'
 
         """)
 
         for dado in dados:
 
-            cbb.AddItem({ dado[ tb.Hospede.t_Nome ] : dado[ tb.Hospede.n_Id ] })
+            self.cbb_Hosp.AddItem({ dado[ tb.Hospede.t_Nome ] : dado[ tb.Hospede.n_Id ] })
 
-        self.list_Hops.append(cbb)
+        self.list_Hops.append(self.cbb_Hosp)
 
-        if quarto[0][tb.Quarto.n_Cap] <= len(self.list_Hops): return
-
-        frm_button = tk.Frame(frm, width=30)
-        frm_button.pack(side="right", fill="y", padx=(10, 0))
-        frm_button.pack_propagate(False)
-        Style.Frame.Base(frm_button)
+        frm_CardHospButton = tk.Frame(self.frm_CardHosp, width=30)
+        frm_CardHospButton.pack(side="right", fill="y", padx=(10, 0))
+        frm_CardHospButton.pack_propagate(False)
+        Style.Frame.Base(frm_CardHospButton)
         
-        self.btn_AddHosp = tk.Button(
-            
-            frm_button,
-            text="Add",
-            command= lambda: self.Click_btn_AddHosp()
+        self.btn_RemoverHosp = tk.Button(
+                
+            frm_CardHospButton,
+            text="X",
+            command= lambda frm=self.frm_CardHosp, cbb=self.cbb_Hosp: self.Click_btn_RemoverHosp(frm, cbb)
+
         )
 
-        self.btn_AddHosp.pack(fill="both", expand=True)
-        Style.Button.Flat(self.btn_AddHosp)
+        self.btn_RemoverHosp.pack(fill="x", expand=True)
+        Style.Button.Flat(self.btn_RemoverHosp)
 
         self.altura += 25
 
@@ -135,6 +149,12 @@ class F_NovaReservaDesign(Form):
         y = (self.F_Reserva.winfo_screenheight() - self.altura)//2
 
         self.F_Reserva.geometry(f"{self.lagura}x{self.altura}+{x}+{y}")
+
+        
+        if quarto[0][tb.Quarto.n_Cap] <= len(self.list_Hops): 
+            
+            self.btn_AddHosp.pack_forget()
+            return
 
     def Click_btn_Confirmar(self):
 
@@ -160,6 +180,20 @@ class F_NovaReservaDesign(Form):
 
             messagebox.showerror("Error", "Quarto não encontrado")
             if cbb.winfo_exists(): cbb.ent_Box.focus_set()
+            return
+
+        quarto = Banco.GetDado(
+            
+            tabela= tb.Quarto.tabela,
+            idKey= tb.Quarto.n_Id,
+            dadoÌd= self.cbb_NomeQuarto.itemAtual.value
+                
+        )
+
+        if len(self.list_Hops) > quarto[0][ tb.Quarto.n_Cap]:
+
+            messagebox.showerror("Error", f"Hóspedes alem da capacidade do quarto")
+            if self.cbb_Hosp.winfo_exists(): self.cbb_Hosp.focus_set()
             return
 
         # datas 
@@ -200,26 +234,21 @@ class F_NovaReservaDesign(Form):
             if tbm.winfo_exists(): tbm.focus_set()
             return
         
-        dados = Banco.DQL(f"""
+        reservas = Banco.DQL(f"""
         
             SELECT *
             
-            FROM
+            FROM { tb.Reservas.tabela } as tbr
 
-                { tb.Reservas.tabela } as 'tbr'
+            INNER JOIN { tb.Quarto.tabela } as tbq ON tbr.{ tb.Reservas.n_IdQuarto } = tbq.{ tb.Quarto.n_Id }
 
-            INNER JOIN
-
-                { tb.Hospede.tabela } as 'tbh' ON tbr.{ tb.Reservas.n_IdHosp } = tbh.{ tb.Hospede.n_Id },
-                { tb.Quarto.tabela } as 'tbq' ON tbr.{ tb.Reservas.n_IdQuarto } = tbq.{ tb.Quarto.n_Id }
-
-             WHERE tbr.{tb.Reservas.n_IdQuarto} = {self.cbb_NomeQuarto.itemAtual.value}
+            WHERE tbr.{tb.Reservas.n_IdQuarto} = {self.cbb_NomeQuarto.itemAtual.value}
 
         """)
 
-        if dados:
+        if reservas:
             
-            for dado in dados:
+            for dado in reservas:
 
                 dataEntrada1 = str(dado[tb.Reservas.t_DataEntrda]).split("/")
                 dataSaida1 = str(dado[tb.Reservas.t_DataSaida]).split("/")
@@ -229,29 +258,11 @@ class F_NovaReservaDesign(Form):
 
                 if dataEntrada < dataSaida1 and dataSaida > dataEntrada1:
 
-                    messagebox.showerror("Error", f"Quarto já reservado pra essas data: entra {dataEntrada1} saida {dataSaida1}")
+                    messagebox.showerror("Error", f"Quarto já reservado pra essas data: entrada {dataEntrada1} saida {dataSaida1}")
                     if tbm.winfo_exists(): tbm.focus_set()
                     return
 
-            if len(self.list_Hops) > dados[0][ tb.Quarto.n_Cap]:
-
-                messagebox.showerror("Error", f"Hóspedes alem da capacidade do quarto")
-                if self.cbb_Hosp.winfo_exists(): self.cbb_Hosp.focus_set()
-                return
-
         for hosp in self.list_Hops:
-
-            dado = Banco.GetDado(
-                
-                tabela= tb.Hospede.tabela,
-                idKey= tb.Hospede.n_Id,
-                dadoÌd= hosp.itemAtual.value
-            )
-
-            if dado[0][tb.Hospede.n_IdReserva]:
-
-                messagebox.showerror("Error", f"Hóspde: {hosp.itemAtual.viewValue} já está em uma reserva")
-                return
 
             for hosp2 in self.list_Hops:
 
@@ -282,13 +293,29 @@ class F_NovaReservaDesign(Form):
             if cbb.winfo_exists(): cbb.ent_Box.focus_set()
             return
 
-        for item in self.fp.flt_Reserva.listLinhas:
+        hospsReservas = Banco.DQL(f"""
+            
+            SELECT *
 
-            if cbb.itemAtual.value == item.dados[ tb.Reservas.n_IdHosp ] and self.cbb_NomeQuarto.itemAtual.value == item.dados[ tb.Reservas.n_IdQuarto ]:
+            FROM {tb.HospedesReservas.tabela} as tbhr
 
-                messagebox.showerror("Error", "Hóspede já possuir reserva nesse quarto")
-                if cbb.winfo_exists(): cbb.ent_Box.focus_set()
-                return
+            INNER JOIN {tb.Hospede.tabela} as tbh ON tbh.{tb.Hospede.n_Id} = tbhr.{tb.HospedesReservas.n_IdHosp}
+
+            INNER JOIN {tb.Reservas.tabela} as tbr ON tbr.{tb.Reservas.n_Id} = tbhr.{tb.HospedesReservas.n_IdReserva}
+
+            WHERE 
+            
+                tbhr.{tb.HospedesReservas.b_Reseponsavel}
+                AND tbhr.{tb.HospedesReservas.n_IdHosp} = {self.cbb_HospResponsavel.itemAtual.value} 
+                AND tbr.{tb.Reservas.n_IdQuarto} = {self.cbb_NomeQuarto.itemAtual.value} 
+
+        """)
+
+        if hospsReservas: 
+
+            messagebox.showerror("Error", "Hóspede já possuir reserva nesse quarto")
+            if cbb.winfo_exists(): cbb.ent_Box.focus_set()
+            return
 
         # adicionando dados 
 
@@ -298,32 +325,50 @@ class F_NovaReservaDesign(Form):
             
             dados = {
                 
-                tb.Reservas.n_IdHosp: self.cbb_HospResponsavel.itemAtual.value,
                 tb.Reservas.n_IdQuarto: self.cbb_NomeQuarto.itemAtual.value,
                 tb.Reservas.t_Status: self.cbb_Status.itemAtual.value,
                 tb.Reservas.t_DataEntrda: datas[0],
                 tb.Reservas.t_DataSaida: datas[1],
-                tb.Reservas.n_QtdeHosp: len(self.list_Hops)
 
             }
 
         )
 
-        for hosp in self.list_Hops:
+        for cbb_Hosp in self.list_Hops:
 
-            Banco.SetDado(
+            responsavel = False
+
+            if not cbb_Hosp: continue
+
+            if cbb_Hosp == self.cbb_HospResponsavel:
+
+                responsavel = True
             
-                tabela= tb.Hospede.tabela,
-                idKey= tb.Hospede.n_Id,
-                dadoId= hosp.itemAtual.value,
-                
-                dados={
-                    
-                    tb.Hospede.n_IdReserva: reservaId
+            Banco.AddDado(
+            
+                tabela= tb.HospedesReservas.tabela,    
+        
+                dados= {
+            
+                    tb.HospedesReservas.n_IdReserva: reservaId,
+                    tb.HospedesReservas.n_IdHosp: cbb_Hosp.itemAtual.value,
+                    tb.HospedesReservas.b_Reseponsavel: responsavel
 
                 }
 
-            )
+            )   
+
+        reservas = Banco.DQL(f"""
+        
+            SELECT *
+            
+            FROM { tb.Reservas.tabela } as tbr
+
+            INNER JOIN { tb.Quarto.tabela } as tbq ON tbr.{ tb.Reservas.n_IdQuarto } = tbq.{ tb.Quarto.n_Id }
+        
+            WHERE tbr.{tb.Reservas.n_Id} = {reservaId}
+
+        """)
 
         self.fp.flt_Reserva.AddItem(
             
@@ -332,7 +377,8 @@ class F_NovaReservaDesign(Form):
             datas[0],
             datas[1],
             self.cbb_HospResponsavel.itemAtual.viewValue
-        )
+
+        ).dados = reservas[0] 
 
         self.F_Reserva.destroy()
 

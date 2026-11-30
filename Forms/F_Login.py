@@ -4,6 +4,7 @@
 import tkinter as tk
 from tkinter import messagebox
 from Forms.F_LoginDesign import Form
+from Modelos.Login import Login
 from Banco.Banco import Banco
 from Modelos.Tabelas import Tabelas as tb
 
@@ -71,7 +72,7 @@ class F_Login(Form):
 			self.ent_ContaSenha.focus_set()
 			return
 
-		user = Banco.DQL(f"""
+		login = Banco.DQL(f"""
 		
 			SELECT *
 
@@ -83,11 +84,14 @@ class F_Login(Form):
 		
 		""")
 
-		if not user:
+		if not login:
 			
 			messagebox.showerror("Error", "Conta não encontrada")
 			self.ent_Conta.focus_set()
 			return
+
+		Login.nome = login[0][tb.Usuario.t_Nome]
+		Login.conta = login[0][tb.Usuario.t_Conta]
 
 		self.F_Login.destroy()
 

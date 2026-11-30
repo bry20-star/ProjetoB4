@@ -11,39 +11,38 @@ class Form():
 
         # Janela de reserva
 
-        self.F_Reserva = tk.Toplevel(master)
+        self.F_Hospedagem = tk.Toplevel(master)
 
         # Frames
 
-        self.frm_Conteudo = tk.Frame(self.F_Reserva)
+        self.frm_Conteudo = tk.Frame(self.F_Hospedagem)
         self.frm_NomeQuarto = tk.Frame(self.frm_Conteudo)
+        self.frm_HospResponsavel = tk.Frame(self.frm_Conteudo)
+        self.frm_Hosps = tk.Frame(self.frm_Conteudo)
+        self.frm_CardHosp = None
+        self.frm_HospsButton = None
         self.frm_HospResponsavel = tk.Frame(self.frm_Conteudo)
         self.frm_Hosps = tk.Frame(self.frm_Conteudo)
         self.frm_CardHosp = tk.Frame(self.frm_Hosps)
 
         # Label
 
-        self.lb_NomeQuarto = tk.Label(self.frm_NomeQuarto)
-        self.lb_Status = tk.Label(self.frm_Status)
-        self.lb_Data = tk.Label(self.frm_Data)
+        self.lb_Quarto = tk.Label(self.frm_NomeQuarto)
         self.lb_HospResponsavel = tk.Label(self.frm_HospResponsavel)
         self.lb_Hosps = tk.Label(self.frm_Hosps)
 
         # Entry
-
-        self.tbm_Data = cc.TextBoxMask(self.frm_Data)
         
         # ComboBox
 
-        self.cbb_NomeQuarto = cc.ComboBox(self.frm_NomeQuarto)
-        self.cbb_Status = cc.ComboBox(self.frm_Status)
+        self.cbb_Quarto = cc.ComboBox(self.frm_NomeQuarto)
         self.cbb_HospResponsavel = cc.ComboBox(self.frm_HospResponsavel)
-        self.cbb_Hosp = cc.ComboBox(self.frm_CardHosp)
+        self.cbb_Hosp = None
 
         # Button
 
         self.btn_Confirmar = tk.Button(self.frm_Conteudo)
-        self.btn_AddHosp = tk.Button(self.frm_HospsButton)
+        self.btn_AddHosp = tk.Button(self.frm_Hosps)
        
     #------------------------- Componente Janela --------------------------------------------------/
         
@@ -53,15 +52,6 @@ class Form():
 
         self.frm_Conteudo.pack(fill="both", expand= True)
         Style.Frame.Base(self.frm_Conteudo)
-
-        #
-        # frm_HospsButton
-        #
-
-        self.frm_HospsButton.config(width=30)
-        self.frm_HospsButton.pack(side="right", fill="y", padx=(10,0))
-        self.frm_HospsButton.pack_propagate(False)
-        Style.Frame.Base(self.frm_HospsButton)
 
         #
         # Componentes Multiplos - Frames
@@ -87,7 +77,7 @@ class Form():
         
         list_lb = (
             
-            ("Quarto", self.lb_NomeQuarto),
+            ("Quarto", self.lb_Quarto),
             ("Hóspede Responsavel", self.lb_HospResponsavel),
             ("Hóspedes", self.lb_Hosps)
 
@@ -105,13 +95,17 @@ class Form():
 
         list_comps = (
             
-            ("", self.cbb_NomeQuarto), 
+            ("", self.cbb_Quarto), 
             ("", self.cbb_HospResponsavel),
-            ("", self.frm_CardHosp),
+
         )
 
         for txt, comp in list_comps:
                       
+            if isinstance(comp, cc.TextBoxMask):
+
+                Style.Entry.Bord(comp)
+
             if isinstance(comp, tk.Frame):
 
                 Style.Frame.Base(comp)
@@ -121,34 +115,28 @@ class Form():
         self.btn_Confirmar.config(text="Confirmar")
         self.btn_Confirmar.pack(fill="both", expand=True)
         Style.Button.Hide(self.btn_Confirmar)
-        
-        #
-        # cbb_Hosp
-        #
-
-        self.cbb_Hosp.pack(side="left")
 
         #
         # btn_AddHosp
         #
 
         self.btn_AddHosp.config(text="Add")
-        self.btn_AddHosp.pack(fill="both", expand=True)
+        self.btn_AddHosp.pack(side="bottom", fill="x", expand=True)
         Style.Button.Flat(self.btn_AddHosp)
 
         #
         # F_Reserva
         #
 
-        self.altura = 500
+        self.altura = 320
         self.lagura = 400 
-        x = (self.F_Reserva.winfo_screenwidth() - self.lagura)//2
-        y = (self.F_Reserva.winfo_screenheight() - self.altura)//2
-        self.F_Reserva.title("Reserva Quarto")
-        self.F_Reserva.geometry(f"{self.lagura}x{self.altura}+{x}+{y}")
-        self.F_Reserva.resizable(False, False)
-        self.F_Reserva.transient(master)
-        self.F_Reserva.grab_set()
+        x = (self.F_Hospedagem.winfo_screenwidth() - self.lagura)//2
+        y = (self.F_Hospedagem.winfo_screenheight() - self.altura)//2
+        self.F_Hospedagem.title("Nova Hospedagem")
+        self.F_Hospedagem.geometry(f"{self.lagura}x{self.altura}+{x}+{y}")
+        self.F_Hospedagem.resizable(False, False)
+        self.F_Hospedagem.transient(master)
+        self.F_Hospedagem.grab_set()
 
     #---------------------------------------------------------------------------\
     
