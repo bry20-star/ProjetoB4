@@ -177,22 +177,37 @@ class Tabelas:
             
         }
 
-        bloqueado = {
+    #-----------------------------------------------------------------------\
+
+    #-------------------- Hospedagens ------------------------------------------------------------/
+
+    class Hospedagens():
+
+        tabela = "tb_Hospedagens"
+
+        n_Id = "n_IdHospedagem"
+        n_IdQuarto = "n_IdQuarto"
+        t_DataEntrada = "t_DataEntrada"
+        t_DataSaida = "t_DataSaida"
+        t_Status = "t_StatusHospedagem"
+
+        # status
+
+        inativo = {
             
-            "view":"Bloqueado", 
-            "value":"B"
+            "view":"Inativo", 
+            "value":"I"
             
         }
 
-        status = (
+        ativo = {
             
-            bloqueado,
-            bloqueado,
-            bloqueado
+            "view":"Ativo",
+            "value":"A"
+            
+        }
 
-        )
-
-    #-----------------------------------------------------------------------\
+    #-----------------------------------------------------------------------------\
 
     #----------------------- HospedesReservas ----------------------------------------------/
 
@@ -205,6 +220,22 @@ class Tabelas:
         # campos
 
         n_IdReserva = "n_IdReserva"
+        n_IdHosp = "n_IdHospede"
+        b_Reseponsavel = "b_HospedeResponsavel"
+
+    #-----------------------------------------------------------------------\
+
+    #----------------------- HospedesHospedagens ----------------------------------------------/
+
+    class HospedesHospedagens:
+        
+        # tabela
+
+        tabela = "tb_HospedesHospedagens"
+
+        # campos
+
+        n_IdHospedagem = "n_IdHospedagem"
         n_IdHosp = "n_IdHospede"
         b_Reseponsavel = "b_HospedeResponsavel"
 

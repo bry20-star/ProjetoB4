@@ -17,17 +17,14 @@ class Form():
 
         self.frm_Conteudo = tk.Frame(self.F_Reserva)
         self.frm_NomeQuarto = tk.Frame(self.frm_Conteudo)
-<<<<<<<< HEAD:Forms/F_NovaReservaDesign.py
         self.frm_Data = tk.Frame(self.frm_Conteudo)
         self.frm_HospResponsavel = tk.Frame(self.frm_Conteudo)
         self.frm_Hosps = tk.Frame(self.frm_Conteudo)
         self.frm_CardHosp = None
         self.frm_HospsButton = None
-========
         self.frm_HospResponsavel = tk.Frame(self.frm_Conteudo)
         self.frm_Hosps = tk.Frame(self.frm_Conteudo)
         self.frm_CardHosp = tk.Frame(self.frm_Hosps)
->>>>>>>> c0739cb2eab64a3e091b87b9cf6d4a6d99de7423:Forms/F_NovaHospedagemDesign.py
 
         # Label
 
@@ -61,25 +58,13 @@ class Form():
         Style.Frame.Base(self.frm_Conteudo)
 
         #
-        # frm_HospsButton
-        #
-
-        self.frm_ReservaButton.config(width=30)
-        self.frm_ReservaButton.pack(side="right", fill="y", padx=(10,0))
-        self.frm_ReservaButton.pack_propagate(False)
-        Style.Frame.Base(self.frm_ReservaButton)
-
-        #
         # Componentes Multiplos - Frames
         #
         
         list_frm = (
             
             self.frm_NomeQuarto, 
-<<<<<<<< HEAD:Forms/F_NovaReservaDesign.py
             self.frm_Data, 
-========
->>>>>>>> c0739cb2eab64a3e091b87b9cf6d4a6d99de7423:Forms/F_NovaHospedagemDesign.py
             self.frm_HospResponsavel,
             self.frm_Hosps
         )
@@ -98,10 +83,7 @@ class Form():
         list_lb = (
             
             ("Quarto", self.lb_NomeQuarto),
-<<<<<<<< HEAD:Forms/F_NovaReservaDesign.py
             ("Data", self.lb_Data),
-========
->>>>>>>> c0739cb2eab64a3e091b87b9cf6d4a6d99de7423:Forms/F_NovaHospedagemDesign.py
             ("Hóspede Responsavel", self.lb_HospResponsavel),
             ("Hóspedes", self.lb_Hosps)
 
@@ -120,47 +102,24 @@ class Form():
         list_comps = (
             
             ("", self.cbb_NomeQuarto), 
-<<<<<<<< HEAD:Forms/F_NovaReservaDesign.py
             ("", self.tbm_Data),
-========
->>>>>>>> c0739cb2eab64a3e091b87b9cf6d4a6d99de7423:Forms/F_NovaHospedagemDesign.py
             ("", self.cbb_HospResponsavel),
 
         )
 
         for txt, comp in list_comps:
-
-            if isinstance(comp, tk.Entry):
-                
-                comp.delete(0,tk.END)
-                comp.insert(0, txt)
-                Style.Entry.Bord(comp)
-
-            if isinstance (comp, tk.Button):
-
-                comp.config(text=txt)
-                Style.Button.Hide(comp)
             
             if isinstance(comp, cc.TextBoxMask):
 
                 comp.SetMask("__/__/____ até __/__/____")
                 comp.config(width=30)
-
-            if isinstance(comp, tk.Frame):
-
-                Style.Frame.Base(comp)
+                Style.Entry.Bord(comp)
 
             comp.pack(anchor="w", padx=5, pady=(0, 5))
 
         self.btn_Confirmar.config(text="Confirmar")
         self.btn_Confirmar.pack(fill="both", expand=True)
         Style.Button.Hide(self.btn_Confirmar)
-        
-        #
-        # cbb_Hosp
-        #
-
-        self.cbb_HospReserva.pack(side="left")
 
         #
         # btn_AddHosp
@@ -174,11 +133,11 @@ class Form():
         # F_Reserva
         #
 
-        self.altura = 500
+        self.altura = 400
         self.lagura = 400 
         x = (self.F_Reserva.winfo_screenwidth() - self.lagura)//2
         y = (self.F_Reserva.winfo_screenheight() - self.altura)//2
-        self.F_Reserva.title("Reserva Quarto")
+        self.F_Reserva.title("Nova Reserva")
         self.F_Reserva.geometry(f"{self.lagura}x{self.altura}+{x}+{y}")
         self.F_Reserva.resizable(False, False)
         self.F_Reserva.transient(master)

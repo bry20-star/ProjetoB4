@@ -4,7 +4,6 @@
 import tkinter as tk
 from typing import TYPE_CHECKING
 from Forms.F_NovoHospede import F_NovoHospede
-from Forms.F_HospedeObs import F_HospedeObs
 from Forms.F_EditarHospede import F_EditarHospede
 from Forms.F_NovoQuarto import F_NovoQuarto
 from Forms.F_NovaReserva import F_NovaReserva
@@ -68,7 +67,7 @@ class Form():
 
         # Entry - Hospede
 
-        self.ent_BuscarHospede = tk.Entry(self.frm_BuscarHospede)
+        self.ent_BuscarHospede = tk.Entry(self.frm_HospedeBuscar)
 
         # Button - Hospede
 
@@ -105,8 +104,8 @@ class Form():
         # Button - Hospedagem
 
         self.btn_HospedagemEditar = tk.Button(self.frm_HospedagemBotoes)
-        self.btn_HospedagemNovo = tk.Button(self.frm_HospedagemBotoes)
         self.btn_HospedagemRemover = tk.Button(self.frm_HospedagemBotoes)
+        self.btn_HospedagemNovo = tk.Button(self.frm_HospedagemBotoes)
 
         # ComboBox - Hospedagem
 
@@ -499,17 +498,8 @@ class Form():
 
         self.btn_HospedagemEditar.config(text="Editar")
         self.btn_HospedagemEditar.pack(side="left", padx=10)
-        #self.btn_HospedagemEditar.config(command=lambda: self.btn_HospedagemEditar_Click())
+        self.btn_HospedagemEditar.config(command=lambda: self.Click_btn_HospedagemEditar())
         Style.Button.Hide(self.btn_HospedagemEditar)
-
-        #
-        # btn_HospedagemNovo
-        #
-
-        self.btn_HospedagemNovo.config(text="Novo")
-        #self.btn_HospedagemNovo.config(command=lambda: self.FormAbrir_Click())
-        self.btn_HospedagemNovo.pack(side="left", padx=10) 
-        Style.Button.Hide(self.btn_HospedagemNovo)
 
         #
         # btn_HospedagemRemover
@@ -520,10 +510,19 @@ class Form():
         #self.btn_ExcluirHospede.config(command=lambda: self.btn_ExcluirHospede_Click())
         Style.Button.Hide(self.btn_HospedagemRemover)
 
+        #
+        # btn_HospedagemNovo
+        #
+
+        from Forms.F_NovaHospedagem import F_NovaHospedagem
+        self.btn_HospedagemNovo.config(text="Novo")
+        self.btn_HospedagemNovo.config(command=lambda: self.FormAbrir_Click(F_NovaHospedagem))
+        self.btn_HospedagemNovo.pack(side="left", padx=10) 
+        Style.Button.Hide(self.btn_HospedagemNovo)
+
         # cbb_HospedagemFiltro
 
         self.cbb_HospedagemFiltro.pack(side="right", padx=12)
-
 
         # flt_Hospedagem
 

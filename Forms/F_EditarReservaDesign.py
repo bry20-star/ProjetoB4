@@ -144,7 +144,7 @@ class Form():
         # F_EditarReserva
         #
 
-        self.altura = 450
+        self.altura = 400
         self.lagura = 400 
         x = (self.F_EditarReserva.winfo_screenwidth() - self.lagura)//2
         y = (self.F_EditarReserva.winfo_screenheight() - self.altura)//2

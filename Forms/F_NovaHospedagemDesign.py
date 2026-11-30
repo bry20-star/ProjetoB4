@@ -11,13 +11,12 @@ class Form():
 
         # Janela de reserva
 
-        self.F_Reserva = tk.Toplevel(master)
+        self.F_Hospedagem = tk.Toplevel(master)
 
         # Frames
 
-        self.frm_Conteudo = tk.Frame(self.F_Reserva)
+        self.frm_Conteudo = tk.Frame(self.F_Hospedagem)
         self.frm_NomeQuarto = tk.Frame(self.frm_Conteudo)
-        self.frm_Data = tk.Frame(self.frm_Conteudo)
         self.frm_HospResponsavel = tk.Frame(self.frm_Conteudo)
         self.frm_Hosps = tk.Frame(self.frm_Conteudo)
         self.frm_CardHosp = None
@@ -28,18 +27,15 @@ class Form():
 
         # Label
 
-        self.lb_NomeQuarto = tk.Label(self.frm_NomeQuarto)
-        self.lb_Data = tk.Label(self.frm_Data)
+        self.lb_Quarto = tk.Label(self.frm_NomeQuarto)
         self.lb_HospResponsavel = tk.Label(self.frm_HospResponsavel)
         self.lb_Hosps = tk.Label(self.frm_Hosps)
 
         # Entry
-
-        self.tbm_Data = cc.TextBoxMask(self.frm_Data)
         
         # ComboBox
 
-        self.cbb_NomeQuarto = cc.ComboBox(self.frm_NomeQuarto)
+        self.cbb_Quarto = cc.ComboBox(self.frm_NomeQuarto)
         self.cbb_HospResponsavel = cc.ComboBox(self.frm_HospResponsavel)
         self.cbb_Hosp = None
 
@@ -64,7 +60,6 @@ class Form():
         list_frm = (
             
             self.frm_NomeQuarto, 
-            self.frm_Data, 
             self.frm_HospResponsavel,
             self.frm_Hosps
         )
@@ -82,8 +77,7 @@ class Form():
         
         list_lb = (
             
-            ("Quarto", self.lb_NomeQuarto),
-            ("Data", self.lb_Data),
+            ("Quarto", self.lb_Quarto),
             ("Hóspede Responsavel", self.lb_HospResponsavel),
             ("Hóspedes", self.lb_Hosps)
 
@@ -101,14 +95,17 @@ class Form():
 
         list_comps = (
             
-            ("", self.cbb_NomeQuarto), 
-            ("", self.tbm_Data),
+            ("", self.cbb_Quarto), 
             ("", self.cbb_HospResponsavel),
 
         )
 
         for txt, comp in list_comps:
                       
+            if isinstance(comp, cc.TextBoxMask):
+
+                Style.Entry.Bord(comp)
+
             if isinstance(comp, tk.Frame):
 
                 Style.Frame.Base(comp)
@@ -131,15 +128,15 @@ class Form():
         # F_Reserva
         #
 
-        self.altura = 500
+        self.altura = 320
         self.lagura = 400 
-        x = (self.F_Reserva.winfo_screenwidth() - self.lagura)//2
-        y = (self.F_Reserva.winfo_screenheight() - self.altura)//2
-        self.F_Reserva.title("Reserva Quarto")
-        self.F_Reserva.geometry(f"{self.lagura}x{self.altura}+{x}+{y}")
-        self.F_Reserva.resizable(False, False)
-        self.F_Reserva.transient(master)
-        self.F_Reserva.grab_set()
+        x = (self.F_Hospedagem.winfo_screenwidth() - self.lagura)//2
+        y = (self.F_Hospedagem.winfo_screenheight() - self.altura)//2
+        self.F_Hospedagem.title("Nova Hospedagem")
+        self.F_Hospedagem.geometry(f"{self.lagura}x{self.altura}+{x}+{y}")
+        self.F_Hospedagem.resizable(False, False)
+        self.F_Hospedagem.transient(master)
+        self.F_Hospedagem.grab_set()
 
     #---------------------------------------------------------------------------\
     

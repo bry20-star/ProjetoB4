@@ -143,11 +143,11 @@ class F_principal(Form):
             
             FROM
 
-                { tb.Reservas.tabela } as 'tbr'
+                { tb.Reservas.tabela } as tbr
 
             INNER JOIN
 
-                { tb.Quarto.tabela } as 'tbq' ON tbr.{ tb.Reservas.n_IdQuarto } = tbq.{ tb.Quarto.n_Id }
+                { tb.Quarto.tabela } as tbq ON tbr.{ tb.Reservas.n_IdQuarto } = tbq.{ tb.Quarto.n_Id }
 
             WHERE
 
@@ -197,6 +197,54 @@ class F_principal(Form):
         })
 
         #---------------------------------------------------------------------\
+
+        #---------------------- Frame Hospedagem ------------------------------------------------------------/
+        
+        self.flt_Hospedagem.AddColuna(
+            
+            "ID",
+            "Quarto",
+            "Hóspede"   
+
+        )
+
+        hospedagens = Banco.DQL(f"""
+        
+            SELECT *    
+
+            FROM {tb.Hospedagens.tabela} tbhd
+
+            INNER JOIN {tb.Quarto.tabela} as tbq ON tbq.{tb.Quarto.n_Id} = tbhd.{tb.Hospedagens.n_IdQuarto}
+
+        """)
+
+        if hospedagens:
+
+            for hospedagem in hospedagens:
+
+                hosp = Banco.DQL(f"""
+                
+                    SELECT *
+
+                    FROM {tb.HospedesHospedagens.tabela} as tbhd
+
+                    INNER JOIN {tb.Hospede.tabela} as tbh ON tbh.{tb.Hospede.n_Id} = tbhd.{tb.HospedesHospedagens.n_IdHosp}
+
+                    WHERE tbhd.{tb.HospedesHospedagens.n_IdHospedagem} = {hospedagem[tb.Hospedagens.n_Id]} AND tbhd.{tb.HospedesHospedagens.b_Reseponsavel}
+
+                """)
+
+                self.flt_Hospedagem.AddItem(
+                    
+                    hospedagem[tb.Hospedagens.n_Id],
+                    hospedagem[tb.Quarto.t_Nome],
+                    hosp[0][tb.Hospede.t_Nome] 
+
+                ).dados = hospedagem
+
+        self.flt_Hospedagem.SetColuna(peso=2, colunaId=2)
+
+        #-----------------------------------------------------------------------------------------\
 
         self.fp.mainloop()
 
@@ -652,5 +700,15 @@ class F_principal(Form):
         self.flt_Reserva.RemoveItem(self.flt_Reserva.linhaAtual)
 
     #------------------------------------------------------------------------------------------------------------------------------\
+
+    #------------------------------- Hospedagens -----------------------------------------------------------------------------------------------------------------/
+
+    def Click_btn_HospedagemEditar(self):
+
+        from Forms.F_EditarHospedagem import F_EditarHospedagem
+
+        self.FormAbrir_Click(F_EditarHospedagem)
+
+    #---------------------------------------------------------------------------------------------------\
 
 #-----------------------------------------------------------------------------------------------------------\

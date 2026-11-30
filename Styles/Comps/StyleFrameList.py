@@ -80,7 +80,7 @@ class StyleFrameList():
 
         if flt.linhaAtual["bg"] == tema.destaque:
 
-            flt.linhaAtual.config(bg=tema.destaque)
+            flt.linhaAtual.config(bg=tema.destaque, pady=0)
 
             for cell in flt.linhaAtual.list_cells:
 
@@ -113,7 +113,7 @@ class StyleFrameList():
 
         if flt.linhaAtual["bg"] == tema.destaque:
 
-            flt.linhaAtual.config(bg=tema.destaque)
+            flt.linhaAtual.config(bg=tema.destaque, pady=0)
 
             for cell in flt.linhaAtual.list_cells:
 
@@ -144,7 +144,7 @@ class StyleFrameList():
 
         if row["bg"] == tema.destaque: return
 
-        row.config(bg=tema.hover)
+        row.config(bg=tema.hover, pady=2)
 
         for cell in row.list_cells:
 
@@ -157,7 +157,7 @@ class StyleFrameList():
 
         if row["bg"] == tema.destaque: return
 
-        row.config(bg=row.cellCor)
+        row.config(bg=row.cellCor, pady=0)
 
         for cell in row.list_cells:
 
