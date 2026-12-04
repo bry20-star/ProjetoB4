@@ -105,30 +105,17 @@ class Form():
 
         for txt, comp in list_comps:
 
-            if isinstance(comp, tk.Entry):
-                
-                comp.delete(0,tk.END)
-                comp.insert(0, txt)
-                Style.Entry.Bord(comp)
-
-            if isinstance (comp, tk.Button):
-
-                comp.config(text=txt)
-                Style.Button.Hide(comp)
-            
             if isinstance(comp, cc.TextBoxMask):
 
                 comp.SetMask("__/__/____ até __/__/____")
                 comp.config(width=30)
-
-            if isinstance(comp, tk.Frame):
-
-                Style.Frame.Base(comp)
+                Style.Entry.Bord(comp)
 
             comp.pack(anchor="w", padx=5, pady=(0, 5))
 
         self.btn_Confirmar.config(text="Confirmar")
         self.btn_Confirmar.pack(fill="both", expand=True)
+        self.btn_Confirmar.config(command= lambda:  self.Click_btn_Confirmar())
         Style.Button.Hide(self.btn_Confirmar)
         
         #
@@ -136,8 +123,8 @@ class Form():
         #
 
         self.btn_AddHosp.config(text="Add")
-        self.btn_AddHosp.config(command=lambda: self.Click_btn_AddHosp())
         self.btn_AddHosp.pack(side="bottom" ,fill="x", expand=True)
+        self.btn_AddHosp.config(command=lambda: self.Click_btn_AddHosp())
         Style.Button.Flat(self.btn_AddHosp)
 
         #

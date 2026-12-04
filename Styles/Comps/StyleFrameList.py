@@ -39,7 +39,7 @@ class StyleFrameList():
 
     @staticmethod
     def __AtualizarLinhaZebrado(flt: cc.FrameList):
-            
+
         flt.canvas.update_idletasks()
 
         i = 0

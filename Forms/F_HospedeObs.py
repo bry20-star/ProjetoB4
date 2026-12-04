@@ -21,9 +21,9 @@ class F_HospedeObs(Form):
         self.fp = fp
         self.itemAtual = self.fp.flt_Hospede.linhaAtual
 
-        if fp.flt_Hospede.linhaAtual.dados[tb.Hospede.t_Obs]:
+        if fp.flt_Hospede.linhaAtual.dados[tb.Hospedes.t_Obs]:
 
-            self.txt_HospObs.insert("1.0", fp.flt_Hospede.linhaAtual.dados[tb.Hospede.t_Obs])
+            self.txt_HospObs.insert("1.0", fp.flt_Hospede.linhaAtual.dados[tb.Hospedes.t_Obs])
 
         self.F_HospObs.wait_window()
 
@@ -41,13 +41,13 @@ class F_HospedeObs(Form):
 
         Banco.SetDado(
             
-            tabela= tb.Hospede.tabela,
-            idKey= tb.Hospede.n_Id,
-            dadoId= self.itemAtual.dados[tb.Hospede.n_Id],
+            tabela= tb.Hospedes.tabela,
+            idKey= tb.Hospedes.n_Id,
+            dadoId= self.itemAtual.dados[tb.Hospedes.n_Id],
 
             dados = {
             
-                tb.Hospede.t_Obs: txt
+                tb.Hospedes.t_Obs: txt
 
             }
 
@@ -59,9 +59,9 @@ class F_HospedeObs(Form):
                     
                 FROM 
 
-                    {tb.Hospede.tabela} as 'tbh'
+                    {tb.Hospedes.tabela} as 'tbh'
 
-				WHERE {tb.Hospede.n_Id} = {self.itemAtual.dados[tb.Hospede.n_Id]}
+				WHERE {tb.Hospedes.n_Id} = {self.itemAtual.dados[tb.Hospedes.n_Id]}
                     
         """)
 

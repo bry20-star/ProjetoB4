@@ -15,33 +15,33 @@ from Styles.Style import Style
 
 if TYPE_CHECKING:
     
-    from Forms.F_Principal import F_principal
+    from Forms.Views.V_Reservas import V_Reservas
 
 class F_EditarReserva(Form):
 
-    def __init__(self, master, fp: "F_principal"):
+    def __init__(self, master, vp: "V_Reservas"):
        
         self.InicializarComponentes(master)
 
-        self.fp = fp
-        self.itemSelecionado = self.fp.flt_Reserva.linhaAtual
+        self.vp = vp
+        self.itemSelecionado = self.vp.flt_Reserva.linhaAtual
         self.list_Hops: List[cc.ComboBox] = []
 
         # Imcorporando comboBox
         
         quartos = Banco.DQL(f""" 
         
-            SELECT *
+            SELECT {tb.Quarto.t_Nome}, {tb.Quarto.n_Id}
 
             FROM {tb.Quarto.tabela}
 
-            WHERE {tb.Quarto.t_Status} != '{tb.Quarto.inativo["value"]}'
+            WHERE {tb.Quarto.b_Ativo}
         
         """)
 
-        for dado in quartos:
+        for quarto in quartos:
 
-            self.cbb_NomeQuarto.AddItem({dado[tb.Quarto.t_Nome] : dado[tb.Quarto.n_Id]})
+            self.cbb_NomeQuarto.AddItem({quarto[tb.Quarto.t_Nome] : quarto[tb.Quarto.n_Id]})
             
         self.cbb_NomeQuarto.SetItem(self.itemSelecionado.dados[tb.Quarto.t_Nome])
 
@@ -52,19 +52,19 @@ class F_EditarReserva(Form):
 
         # imcorporando Combo box
 
-        hospsAtivos = Banco.DQL(f"""
+        hosps = Banco.DQL(f"""
         
-            SELECT * 
+            SELECT {tb.Hospedes.t_Nome}, {tb.Hospedes.n_Id}
 
-            FROM {tb.Hospede.tabela}
+            FROM {tb.Hospedes.tabela}
 
-            WHERE {tb.Hospede.t_Status} != '{tb.Hospede.inativo["value"]}'
+            WHERE {tb.Hospedes.b_Ativo} 
 
         """)
 
-        for dado in hospsAtivos:
+        for hosp in hosps:
 
-           self.cbb_HospResponsavel.AddItem({ dado[ tb.Hospede.t_Nome ] : dado[ tb.Hospede.n_Id ] })
+           self.cbb_HospResponsavel.AddItem({ hosp[ tb.Hospedes.t_Nome ] : hosp[ tb.Hospedes.n_Id ] })
 
         hospsReserva = Banco.DQL(f"""
             
@@ -72,26 +72,24 @@ class F_EditarReserva(Form):
         
             FROM {tb.HospedesReservas.tabela} as tbhr
 
-            INNER JOIN {tb.Hospede.tabela} as tbh ON tbh.{tb.Hospede.n_Id} = tbhr.{tb.HospedesReservas.n_IdHosp}
+            INNER JOIN {tb.Hospedes.tabela} as tbh ON tbh.{tb.Hospedes.n_Id} = tbhr.{tb.HospedesReservas.n_IdHosp}
 
             WHERE tbhr.{tb.HospedesReservas.n_IdReserva} = {self.itemSelecionado.dados[tb.Reservas.n_Id]}
 
         """)
 
-        for hosp in hospsReserva:
+        for hospR in hospsReserva:
 
-            if hosp[tb.HospedesReservas.b_Reseponsavel]:
+            if hospR[tb.HospedesReservas.b_Reseponsavel]:
 
-                self.cbb_HospResponsavel.SetItem(hosp[tb.HospedesReservas.n_IdHosp])
+                self.cbb_HospResponsavel.SetItem(hospR[tb.HospedesReservas.n_IdHosp])
                 continue
 
             self.Click_btn_AddHosp()
 
-            self.cbb_Hosp.SetItem(hosp[tb.HospedesReservas.n_IdHosp])
+            self.cbb_Hosp.SetItem(hospR[tb.HospedesReservas.n_IdHosp])
 
         self.list_Hops.append(self.cbb_HospResponsavel)
-
-        self.btn_Confirmar.config(command= lambda:  self.Click_btn_Confirmar())
 
         self.F_EditarReserva.wait_window()
 
@@ -144,17 +142,17 @@ class F_EditarReserva(Form):
 
         hosps = Banco.DQL(f"""
         
-            SELECT *
+            SELECT {tb.Hospedes.t_Nome}, {tb.Hospedes.n_Id}
                     
-            FROM {tb.Hospede.tabela}
+            FROM {tb.Hospedes.tabela}
 
-            WHERE {tb.Hospede.t_Status} != '{tb.Hospede.inativo["value"]}'
+            WHERE {tb.Hospedes.b_Ativo} 
 
         """)
 
-        for dado in hosps:
+        for hosp in hosps:
 
-            self.cbb_Hosp.AddItem({ dado[ tb.Hospede.t_Nome ] : dado[ tb.Hospede.n_Id ] })
+            self.cbb_Hosp.AddItem({hosp[tb.Hospedes.t_Nome] : hosp[tb.Hospedes.n_Id]})
 
         self.list_Hops.append(self.cbb_Hosp)
 
@@ -239,6 +237,12 @@ class F_EditarReserva(Form):
         dataEntrada = date(int(dataEntrada[2]), int(dataEntrada[1]), int(dataEntrada[0])) 
         dataSaida = date(int(dataSaida[2]), int(dataSaida[1]), int(dataSaida[0]))
 
+        if dataEntrada == dataSaida:
+
+            messagebox.showerror("Error", "A reserva tem que dura pelo menos um dia")
+            if tbm.winfo_exists(): tbm.focus_set()
+            return
+
         if dataEntrada > dataSaida:
 
             messagebox.showerror("Error", "data de entrada não pode ser depois da data de saida")
@@ -275,7 +279,7 @@ class F_EditarReserva(Form):
                     if tbm.winfo_exists(): tbm.focus_set()
                     return
 
-        quartos = Banco.GetDado(
+        quartos = Banco.GetDados(
             
             tabela= tb.Quarto.tabela,
             idKey= tb.Quarto.n_Id,
@@ -326,7 +330,7 @@ class F_EditarReserva(Form):
 
             FROM {tb.HospedesReservas.tabela} as tbhr
 
-            INNER JOIN {tb.Hospede.tabela} as tbh ON tbh.{tb.Hospede.n_Id} = tbhr.{tb.HospedesReservas.n_IdHosp}
+            INNER JOIN {tb.Hospedes.tabela} as tbh ON tbh.{tb.Hospedes.n_Id} = tbhr.{tb.HospedesReservas.n_IdHosp}
 
             INNER JOIN {tb.Reservas.tabela} as tbr ON tbr.{tb.Reservas.n_Id} = tbhr.{tb.HospedesReservas.n_IdReserva}
 
@@ -365,13 +369,9 @@ class F_EditarReserva(Form):
         
             SELECT *
         
-            FROM 
+            FROM {tb.HospedesReservas.tabela}
 
-                {tb.HospedesReservas.tabela}
-
-            WHERE
-
-                {tb.HospedesReservas.n_IdReserva} = { self.itemSelecionado.dados[tb.Reservas.n_Id]}
+            WHERE {tb.HospedesReservas.n_IdReserva} = { self.itemSelecionado.dados[tb.Reservas.n_Id]}
 
         """)
 
@@ -408,9 +408,9 @@ class F_EditarReserva(Form):
         
             SELECT *
             
-            FROM { tb.Reservas.tabela } as tbr
+            FROM {tb.Reservas.tabela} as tbr
 
-            INNER JOIN { tb.Quarto.tabela } as tbq ON tbr.{ tb.Reservas.n_IdQuarto } = tbq.{ tb.Quarto.n_Id }
+            INNER JOIN {tb.Quarto.tabela} as tbq ON tbr.{tb.Reservas.n_IdQuarto} = tbq.{tb.Quarto.n_Id}
         
             WHERE tbr.{tb.Reservas.n_Id} = {self.itemSelecionado.dados[tb.Reservas.n_Id]}
 

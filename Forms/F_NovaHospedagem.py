@@ -31,13 +31,21 @@ class F_NovaHospedagem(Form):
 
         quartos = Banco.DQL(f"""
         
-            SELECT *
+            SELECT {tb.Quarto.t_Nome}, {tb.Quarto.n_Id}
         
             FROM {tb.Quarto.tabela}
 
-            WHERE {tb.Quarto.t_Status} == '{tb.Quarto.disponivel["value"]}' 
+            WHERE {tb.Quarto.b_Ativo} AND {tb.Quarto.t_Status} = ? 
 
-        """)
+        """, 
+        
+            valores=(
+            
+                tb.Quarto.disponivel["value"]
+
+            )
+
+        )
 
         if quartos:
 
@@ -51,11 +59,11 @@ class F_NovaHospedagem(Form):
 
         hosps = Banco.DQL(f"""
         
-            SELECT *
+            SELECT {tb.Hospedes.t_Nome}, {tb.Hospedes.n_Id}
 
-            FROM {tb.Hospede.tabela}
+            FROM {tb.Hospedes.tabela}
 
-            WHERE {tb.Hospede.t_Status} != '{tb.Hospede.inativo["value"]}'
+            WHERE {tb.Hospedes.b_Ativo} 
 
         """)
 
@@ -63,18 +71,11 @@ class F_NovaHospedagem(Form):
 
             for hosp in hosps:
 
-                self.cbb_HospResponsavel.AddItem({ hosp[tb.Hospede.t_Nome] : hosp[tb.Hospede.n_Id] })
+                self.cbb_HospResponsavel.AddItem({ hosp[tb.Hospedes.t_Nome] : hosp[tb.Hospedes.n_Id] })
 
         self.list_cbb_Hosp.append(self.cbb_HospResponsavel)
 
         #--------------------------------------------------------------------------------------------------\
-
-        #-------------------------- Associandos metodos ------------------------------------------------------------------/
-
-        self.btn_AddHosp.config(command= lambda: self.Click_btn_AddHosp())
-        self.btn_Confirmar.config(command= lambda: self.Click_btn_Confirmar())
-
-        #--------------------------------------------------------------------------------\
 
         self.F_Hospedagem.wait_window()
 
@@ -101,9 +102,9 @@ class F_NovaHospedagem(Form):
 
     def Click_btn_AddHosp(self):
 
-        quarto = Banco.DQL(f"""
+        quartos = Banco.DQL(f"""
         
-            SELECT *
+            SELECT {tb.Quarto.n_Cap}
 
             FROM {tb.Quarto.tabela}
 
@@ -111,7 +112,7 @@ class F_NovaHospedagem(Form):
 
         """)
 
-        if len(self.list_cbb_Hosp) + 1 > quarto[0][tb.Quarto.n_Cap]: 
+        if len(self.list_cbb_Hosp) + 1 > quartos[0][tb.Quarto.n_Cap]: 
             
             self.btn_AddHosp.pack_forget()
             return
@@ -127,17 +128,17 @@ class F_NovaHospedagem(Form):
 
         hosps = Banco.DQL(f"""
         
-            SELECT *
+            SELECT {tb.Hospedes.t_Nome}, {tb.Hospedes.n_Id}
                     
-            FROM {tb.Hospede.tabela}
+            FROM {tb.Hospedes.tabela}
 
-            WHERE {tb.Hospede.t_Status} != '{tb.Hospede.inativo["value"]}'
+            WHERE {tb.Hospedes.b_Ativo}
 
         """)
 
         for dado in hosps:
 
-            self.cbb_Hosp.AddItem({ dado[ tb.Hospede.t_Nome ] : dado[ tb.Hospede.n_Id ] })
+            self.cbb_Hosp.AddItem({ dado[ tb.Hospedes.t_Nome ] : dado[ tb.Hospedes.n_Id ] })
 
         self.list_cbb_Hosp.append(self.cbb_Hosp)
 
@@ -222,13 +223,15 @@ class F_NovaHospedagem(Form):
             
         )
 
+        hospedagem = Banco.GetHospedagens(hospedagemId)
+
         self.fp.flt_Hospedagem.AddItem( 
             
             hospedagemId,
             self.cbb_Quarto.itemAtual.viewValue,
             self.cbb_HospResponsavel.itemAtual.viewValue
             
-        )
+        ).dados = hospedagem[0]
 
         self.F_Hospedagem.destroy()
 
@@ -260,7 +263,7 @@ class F_NovaHospedagem(Form):
                 passou = False
                 break
 
-            quarto = Banco.GetDado(
+            quarto = Banco.GetDados(
                 
                 tabela= tb.Quarto.tabela,
                 idKey= tb.Quarto.n_Id,
