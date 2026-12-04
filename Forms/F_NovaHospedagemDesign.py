@@ -16,7 +16,7 @@ class Form():
         # Frames
 
         self.frm_Conteudo = tk.Frame(self.F_Hospedagem)
-        self.frm_NomeQuarto = tk.Frame(self.frm_Conteudo)
+        self.frm_Quarto = tk.Frame(self.frm_Conteudo)
         self.frm_HospResponsavel = tk.Frame(self.frm_Conteudo)
         self.frm_Hosps = tk.Frame(self.frm_Conteudo)
         self.frm_CardHosp = None
@@ -27,7 +27,7 @@ class Form():
 
         # Label
 
-        self.lb_Quarto = tk.Label(self.frm_NomeQuarto)
+        self.lb_Quarto = tk.Label(self.frm_Quarto)
         self.lb_HospResponsavel = tk.Label(self.frm_HospResponsavel)
         self.lb_Hosps = tk.Label(self.frm_Hosps)
 
@@ -35,7 +35,7 @@ class Form():
         
         # ComboBox
 
-        self.cbb_Quarto = cc.ComboBox(self.frm_NomeQuarto)
+        self.cbb_Quarto = cc.ComboBox(self.frm_Quarto)
         self.cbb_HospResponsavel = cc.ComboBox(self.frm_HospResponsavel)
         self.cbb_Hosp = None
 
@@ -59,7 +59,7 @@ class Form():
         
         list_frm = (
             
-            self.frm_NomeQuarto, 
+            self.frm_Quarto, 
             self.frm_HospResponsavel,
             self.frm_Hosps
         )
@@ -101,19 +101,12 @@ class Form():
         )
 
         for txt, comp in list_comps:
-                      
-            if isinstance(comp, cc.TextBoxMask):
-
-                Style.Entry.Bord(comp)
-
-            if isinstance(comp, tk.Frame):
-
-                Style.Frame.Base(comp)
 
             comp.pack(anchor="w", padx=5, pady=(0, 5))
 
         self.btn_Confirmar.config(text="Confirmar")
         self.btn_Confirmar.pack(fill="both", expand=True)
+        self.btn_Confirmar.config(command= lambda: self.Click_btn_Confirmar())
         Style.Button.Hide(self.btn_Confirmar)
 
         #
@@ -122,10 +115,11 @@ class Form():
 
         self.btn_AddHosp.config(text="Add")
         self.btn_AddHosp.pack(side="bottom", fill="x", expand=True)
+        self.btn_AddHosp.config(command= lambda: self.Click_btn_AddHosp())
         Style.Button.Flat(self.btn_AddHosp)
 
         #
-        # F_Reserva
+        # F_Hospedagem
         #
 
         self.altura = 320

@@ -1,6 +1,9 @@
 
 #------------------ Tabelas --------------------------------------------------------------/
 
+import dis
+
+
 class Tabelas:
 
     #------------------- Usuario ---------------------------------------------------------------------------/
@@ -23,7 +26,7 @@ class Tabelas:
 
     #--------------- Hospedes ----------------------------------------------------------/
 
-    class Hospede:
+    class Hospedes:
 
         # tabela
 
@@ -35,29 +38,9 @@ class Tabelas:
         t_Nome = "t_NameHospede"
         t_Obs = "t_HospedeObs"
         t_Status = "t_HospedeStatus"
+        b_Ativo = "b_HospedeAtivo"
 
         #----------------- Valores -----------------/
-
-        # Status
-
-        status = {
-            
-            
-        }
-
-        ativo = {
-            
-            "view" : "Ativo",
-            "value" : "A"
-
-        }
-
-        inativo = {
-        
-            "view" : "Inativo", 
-            "value" : "I"
-
-        }
 
         #----------------------------------\
 
@@ -78,6 +61,7 @@ class Tabelas:
         t_Status = "t_StatusQuarto"
         t_Tipo = "t_TipoQuarto"
         n_Cap = "n_CapQuarto"
+        b_Ativo = "b_QuartoAtivo"
 
         #----------- valores --------------------/
 
@@ -104,6 +88,14 @@ class Tabelas:
             
         }
 
+        tipos=(
+        
+            standard,
+            luxo,
+            suite
+
+        )
+
         # status
 
         disponivel = {
@@ -127,19 +119,13 @@ class Tabelas:
             
         }
 
-        inativo = {
-            
-            "view":"Inativo", 
-            "value":"I"
-            
-        }
+        status = (
+        
+            disponivel,
+            oculpado,
+            manutencao
 
-        ativo = {
-            
-            "view":"Ativo",
-            "value":"A"
-            
-        }
+        )
 
         #----------------------------\
 

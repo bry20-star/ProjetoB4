@@ -9,51 +9,29 @@ from Modelos.Tabelas import Tabelas as tb
 
 if TYPE_CHECKING:
 
-    from Forms.F_Principal import F_principal
+    from Forms.Views.V_Hospedes import V_Hospedes
+
+#-------------------------------------- F_NovoHospede ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------/
 
 class F_NovoHospede(Form):
 
-    def __init__(self, master, fp: "F_principal"):
+    def __init__(self, master, vp: "V_Hospedes"):
         
         self.InicializarComponentes(master)
 
-        self.fp = fp
-
-   #      self.cbb_TipoCobranca.AddItem({
-            
-   #          tb.Hospede.anual["view"] : tb.Hospede.anual["value"],
-			# tb.Hospede.mensal["view"] : tb.Hospede.mensal["value"],
-			# tb.Hospede.diaria["view"] : tb.Hospede.diaria["value"]
-            
-   #      })
-
-        # dados = Banco.DQL(f"""
-        
-        #     SELECT *
-            
-        #     FROM
-                
-        #         {tb.Quarto.tabela}
-
-        #     WHERE 
-
-        #         {tb.Quarto.t_Status} != '{tb.Quarto.inativo["value"]}'
-
-        # """)
-
-        # for dado in dados:
-
-        #     self.cbb_Quarto.AddItem({dado[tb.Quarto.t_Nome]:dado[tb.Quarto.n_Id]})
-
+        self.vp = vp
+  
         self.F_Hosp.wait_window()
+
+    #------------------ Metodos --------------------------------------------------------------------------------------------------------------------------------------------/
 
     def Click_btn_Confirmar(self):
 
         # Campo Nome
 
-        ent = self.ent_NameHospede
+        ent = self.ent_Hospede
 
-        if ent.get() == self.ent_NameHospede_text:
+        if ent.get() == self.ent_Hospede_text:
 
             messagebox.showerror("Error", f"Nome do hospede não foi definido")
             if ent.winfo_exists(): ent.focus_set()
@@ -61,19 +39,19 @@ class F_NovoHospede(Form):
 
         if not ent.get().strip():
 
-            messagebox.showerror("Error", f"Campo {self.lb_NameHospede.cget('text')} não pode esta vazio")
+            messagebox.showerror("Error", f"Campo {self.lb_Hospede.cget('text')} não pode esta vazio")
             if ent.winfo_exists(): ent.focus_set()
             return
 
         if not ent.get().replace(" ", "").isalpha():
 
-            messagebox.showerror("Error", f"Campo {self.lb_NameHospede.cget('text')} não pode ter números ou caracters especiais")
+            messagebox.showerror("Error", f"Campo {self.lb_Hospede.cget('text')} não pode ter números ou caracters especiais")
             if ent.winfo_exists(): ent.focus_set()
             return
 
         if "  " in ent.get().strip():
 
-            messagebox.showerror("Error", f"Campo {self.lb_NameHospede.cget('text')} não pode espaços duplos")
+            messagebox.showerror("Error", f"Campo {self.lb_Hospede.cget('text')} não pode espaços duplos")
             if ent.winfo_exists(): ent.focus_set()
             return
 
@@ -83,66 +61,84 @@ class F_NovoHospede(Form):
             if ent.winfo_exists(): ent.focus_set()
             return
 
-        for item in self.fp.flt_Hospede.listLinhas:
+        for item in self.vp.flt_Hospede.listLinhas:
 
-            if  self.ent_NameHospede.get().replace(" ","").lower() == str(item.dados[tb.Hospede.t_Nome]).replace(" ", "").lower():
+            if  self.ent_Hospede.get().replace(" ","").lower() == str(item.dados[tb.Hospedes.t_Nome]).replace(" ", "").lower():
 
                 messagebox.showerror("Error", "Hóspede já registrado com esse nome")
                 if ent.winfo_exists(): ent.focus_set()
                 return
 
-        # # Campo Quarto
+        hospedes = Banco.GetDados(
+            
+            tabela= tb.Hospedes.tabela,
+            
+            params={
+            
+                tb.Hospedes.b_Ativo : False
 
-        # cbb = self.cbb_Quarto
+            }
 
-        # if not cbb.ent_Box.get().strip():
+        )
 
-        #     messagebox.showerror("Error Campo vazio", f"Campo {self.lb_Quarto.cget('text')} não pode está vazio")
-        #     if cbb.winfo_exists(): cbb.focus_set()
-        #     return
+        if hospedes:
 
-        # achou = False
+            for hosp in hospedes:
 
-        # for item in cbb.list_Items:
+                if str(hosp[tb.Hospedes.t_Nome]).replace(" ", "").lower() != self.ent_Hospede.get().replace(" ", "").lower(): continue
+                
+                if messagebox.askyesno("Error", "Tem um hóspede inativo com esse nome deseja reativalor?"):
 
-        #     if cbb.ent_Box.get().strip().lower() == item.viewValue.lower():
+                    Banco.SetDado(
+                        
+                        tabela= tb.Hospedes.tabela,
+                        idKey= tb.Hospedes.n_Id,
+                        dadoId= hosp[tb.Hospedes.n_Id],
+                        
+                        dados={
+                        
+                            tb.Hospedes.b_Ativo : True
 
-        #         achou = True
-        #         break
+                        }
 
-        # if not achou:
+                    )
 
-        #     messagebox.showerror("Quarto não encontrado", "Quarto não existi na lista")
-        #     if cbb.winfo_exists(): cbb.focus_set()
-        #     return
+                    self.vp.flt_Hospede.AddItem(hosp[tb.Hospedes.n_Id], hosp[tb.Hospedes.t_Nome]).dados = hosp
+                    self.F_Hosp.destroy()
+
+                return
 
         # Adicionando dados
 
         hospId = Banco.AddDado(
 
-            tabela=tb.Hospede.tabela, 
+            tabela=tb.Hospedes.tabela, 
 
             dados={
             
-                tb.Hospede.t_Nome : self.ent_NameHospede.get().strip(),
+                tb.Hospedes.t_Nome : self.ent_Hospede.get().strip(),
                 
             }            
         )
 
-        hosp = self.fp.flt_Hospede.AddItem(str(hospId), self.ent_NameHospede.get().strip())
+        hosp = self.vp.flt_Hospede.AddItem(str(hospId), self.ent_Hospede.get().strip())
         
-        dados = Banco.DQL(f"""
+        hospedes = Banco.GetDados(
+            
+            tabela= tb.Hospedes.tabela,
 
-            SELECT *
-                    
-                FROM 
+            params={
+            
+                tb.Hospedes.n_Id : hospId
 
-                    {tb.Hospede.tabela} as 'tbh'
+            }
 
-                WHERE  {tb.Hospede.n_Id} = {hospId}   
-                    
-        """)
+        )
 
-        hosp.dados = dados[0]
+        hosp.dados = hospedes[0]
 
         self.F_Hosp.destroy()
+
+    #----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\
+
+#----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------\

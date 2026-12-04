@@ -148,7 +148,6 @@ class Form():
         lagura = 400
         x = (self.F_NovoQuarto.winfo_screenwidth() - lagura)//2
         y = (self.F_NovoQuarto.winfo_screenheight() - altura)//2
-        
         self.F_NovoQuarto.title("Novo Quarto")
         self.F_NovoQuarto.geometry(f"{lagura}x{altura}+{x}+{y}")
         self.F_NovoQuarto.resizable(False,False)

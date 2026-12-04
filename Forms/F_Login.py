@@ -76,13 +76,30 @@ class F_Login(Form):
 		
 			SELECT *
 
-				FROM {tb.Usuario.tabela}
+			FROM {tb.Usuario.tabela}
 
-				WHERE {tb.Usuario.t_Conta} == '{self.ent_Conta.get().strip()}' AND
+			WHERE 
+			
+			{tb.Usuario.t_Conta} = ? 
+			AND {tb.Usuario.t_Senha} = ?
 
-				{tb.Usuario.t_Senha} == '{self.ent_ContaSenha.get().strip()}'
+		""",
 		
-		""")
+			valores=(
+			
+				self.ent_Conta.get().strip(),
+				self.ent_ContaSenha.get().strip()
+			)
+		)
+
+		if not login:
+
+
+			login = Banco.DQL(f"""
+			
+
+			
+			""")
 
 		if not login:
 			

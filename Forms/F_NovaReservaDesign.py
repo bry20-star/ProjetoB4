@@ -119,6 +119,7 @@ class Form():
 
         self.btn_Confirmar.config(text="Confirmar")
         self.btn_Confirmar.pack(fill="both", expand=True)
+        self.btn_Confirmar.config(command= lambda:  self.Click_btn_Confirmar())
         Style.Button.Hide(self.btn_Confirmar)
 
         #
@@ -127,6 +128,7 @@ class Form():
 
         self.btn_AddHosp.config(text="Add")
         self.btn_AddHosp.pack(side="bottom", fill="x", expand=True)
+        self.btn_AddHosp.config(command= lambda: self.Click_btn_AddHosp())
         Style.Button.Flat(self.btn_AddHosp)
 
         #

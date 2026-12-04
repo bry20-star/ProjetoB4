@@ -165,9 +165,13 @@ class CustomNumericUpDown(tk.Frame):
         if value > self._valueMax: raise TypeError("Valor minimo não pode ser maior que o maximo")
 
         self._valueMin = value
-        self._value = value
-        self.ent_box.delete(0, tk.END)
-        self.ent_box.insert(0, value)
+
+        if self._value < value:
+
+            self._value = value
+
+            self.ent_box.delete(0, tk.END)
+            self.ent_box.insert(0, value)
 
     def SetValueMax(self, value):
 

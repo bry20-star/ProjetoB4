@@ -15,19 +15,20 @@ class Form:
 
         self.F_Hosp = tk.Toplevel()
 
+        # frame
+
         self.frm_Conteudo = tk.Frame(self.F_Hosp)
-        self.frm_NameHospede = tk.Frame(self.frm_Conteudo)
-        self.frm_TipoCobranca = tk.Frame(self.frm_Conteudo)
-        self.frm_Quarto = tk.Frame(self.frm_Conteudo)
+        self.frm_Hospede = tk.Frame(self.frm_Conteudo)
 
-        self.lb_NameHospede = tk.Label(self.frm_NameHospede)
-        self.lb_TipoCobranca = tk.Label(self.frm_TipoCobranca)
-        self.lb_Quarto = tk.Label(self.frm_Quarto)
+        # label
 
-        self.ent_NameHospede = tk.Entry(self.frm_NameHospede)
+        self.lb_Hospede = tk.Label(self.frm_Hospede)
 
-        self.cbb_Quarto = cc.ComboBox(self.frm_Quarto)
-        self.cbb_TipoCobranca = cc.ComboBox(self.frm_TipoCobranca)
+        # entry
+
+        self.ent_Hospede = tk.Entry(self.frm_Hospede)
+        
+        # button
 
         self.btn_Confirmar = tk.Button(self.frm_Conteudo)
                 
@@ -44,75 +45,29 @@ class Form:
         # frm_NameHospede
         #
 
-        self.frm_NameHospede.pack(fill="x", side="top")
-        self.frm_NameHospede.config(height=90)
-        self.frm_NameHospede.pack_propagate(False)
-        Style.Frame.Bord(self.frm_NameHospede)
-
-        #
-        # frm_TipoCobranca
-        #
-
-        self.frm_TipoCobranca.pack(fill="x", side="top")
-        self.frm_TipoCobranca.config(height=90)
-        self.frm_TipoCobranca.pack_propagate(False)
-        Style.Frame.Bord(self.frm_TipoCobranca)
-
-        #
-        # frm_IdQuarto
-        #
-
-        self.frm_Quarto.pack(fill="x", side="top")
-        self.frm_Quarto.config(height=90)
-        self.frm_Quarto.pack_propagate(False)
-        Style.Frame.Bord(self.frm_Quarto)
-
+        self.frm_Hospede.pack(fill="x", side="top")
+        self.frm_Hospede.config(height=90)
+        self.frm_Hospede.pack_propagate(False)
+        Style.Frame.Bord(self.frm_Hospede)
+        
         #
         # lb_NameHospede 
         #
 
-        self.lb_NameHospede.pack(anchor="w")
-        self.lb_NameHospede.config(height=2, text="Nome do Hóspede")
-        Style.Label.Hide(self.lb_NameHospede)
-
-        #
-        # lb_TipoCobranca
-        #
-
-        self.lb_TipoCobranca.pack(anchor="w")
-        self.lb_TipoCobranca.config(height=2, text="Tipo de Cobrança")
-        Style.Label.Hide(self.lb_TipoCobranca)
-
-        #
-        # lb_Quarto 
-        #
-
-        self.lb_Quarto.pack(anchor="w")
-        self.lb_Quarto.config(height=2, text="Quarto")
-        Style.Label.Hide(self.lb_Quarto)
-
+        self.lb_Hospede.pack(anchor="w")
+        self.lb_Hospede.config(height=2, text="Nome do Hóspede")
+        Style.Label.Hide(self.lb_Hospede)
+        
         #
         # ent_NameHospede
         #
-        self.ent_NameHospede_text = "ex: Hóspede Nome"
-        self.ent_NameHospede.insert(0, self.ent_NameHospede_text)
-        self.ent_NameHospede.pack(anchor="w")
-        self.ent_NameHospede.config(width=40)
-        Style.Entry.Bord(self.ent_NameHospede)
+
+        self.ent_Hospede_text = "ex: Hóspede Nome"
+        self.ent_Hospede.insert(0, self.ent_Hospede_text)
+        self.ent_Hospede.pack(anchor="w")
+        self.ent_Hospede.config(width=40)
+        Style.Entry.Bord(self.ent_Hospede)
         
-        #
-        # cbb_Quarto 
-        #
-
-        self.cbb_Quarto.pack(anchor="w")
-
-        #
-        # cbb_TipoCobranca
-        #
-       
-        self.cbb_TipoCobranca.pack(anchor="w")
-        self.cbb_TipoCobranca.ent_Box.config(state="readonly")
-
         #
         # btn_Confirmar
         #
@@ -126,7 +81,7 @@ class Form:
         # F_NovoHospede
         #
 
-        altura = 350
+        altura = 180
         lagura = 400
         x = (self.F_Hosp.winfo_screenwidth() - lagura)//2
         y = (self.F_Hosp.winfo_screenheight() - altura)//2

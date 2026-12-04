@@ -10,17 +10,17 @@ from Modelos.Tabelas import Tabelas as tb
 
 if TYPE_CHECKING:
 
-	from Forms.F_Principal import F_principal
+	from Forms.Views.V_Quartos import V_Quartos
 
 #----------------------- F_NovoQuarto ----------------------------------------------------------------------------------------------------------------------------------------------------/
 
 class F_NovoQuarto(Form):
 
-	def __init__(self, master, fp: "F_principal"):
+	def __init__(self, master, vp: "V_Quartos"):
 
 		self.InicializarComponentes(master)
 
-		self.fp = fp
+		self.vp = vp
 
 		# ComboBoxs - imcorporando
 
@@ -77,12 +77,50 @@ class F_NovoQuarto(Form):
 			if ent.winfo_exists(): ent.focus_set()
 			return
 
-		for item in self.fp.flt_Quarto.listLinhas:
+		for linha in self.vp.flt_Quarto.listLinhas:
 
-			if str(item.dados[tb.Quarto.t_Nome]).replace(" ","").lower() == ent.get().replace(" ","").lower():
+			if str(linha.dados[tb.Quarto.t_Nome]).replace(" ","").lower() == ent.get().replace(" ","").lower():
 				
 				messagebox.showerror("Error", "Quarto já registrado com esse nome")
 				if ent.winfo_exists(): ent.focus_set()
+				return
+
+		quartos = Banco.GetDados(
+		
+			tabela=tb.Quarto.tabela,
+			
+			params={
+			
+				tb.Quarto.b_Ativo :False
+				
+			}
+
+		)
+
+		if quartos:
+
+			for quarto in quartos:
+
+				if str(quarto[tb.Quarto.t_Nome]).replace(" ", "").lower() != ent.get().replace(" ", "").lower(): continue
+
+				if not messagebox.askyesno("Error", "tem um quarto inativo com esse nome deseja reativalo?"): return
+
+				Banco.SetDado(
+                
+					tabela= tb.Quarto.tabela,    
+					idKey= tb.Quarto.n_Id,
+					dadoId= quarto[tb.Quarto.n_Id],
+
+					dados={
+                        
+						tb.Quarto.b_Ativo : True
+
+					}
+
+				)
+
+				self.vp.flt_Quarto.AddItem(quarto[tb.Quarto.n_Id], quarto[tb.Quarto.t_Nome]).dados = Banco.GetQuartos(quarto[tb.Quarto.n_Id])[0]
+
 				return
 
 		# campo capacidade
@@ -111,40 +149,12 @@ class F_NovoQuarto(Form):
 			}
 		)
 
-		dados = Banco.DQL(f"""
-            
-            SELECT *,
-
-                CASE 
-
-                    WHEN {tb.Quarto.t_Tipo} = '{tb.Quarto.standard["value"]}' THEN '{tb.Quarto.standard["view"]}'
-                    WHEN {tb.Quarto.t_Tipo} = '{tb.Quarto.luxo["value"]}' THEN '{tb.Quarto.luxo["view"]}'
-                    WHEN {tb.Quarto.t_Tipo} = '{tb.Quarto.suite["value"]}' THEN '{tb.Quarto.suite["view"]}'
-
-                END as 'tipo',
-
-                CASE 
-
-                    WHEN {tb.Quarto.t_Status} = '{tb.Quarto.disponivel["value"]}' THEN '{tb.Quarto.disponivel["view"]}'
-                    WHEN {tb.Quarto.t_Status} = '{tb.Quarto.oculpado["value"]}' THEN '{tb.Quarto.oculpado["view"]}'
-                    WHEN {tb.Quarto.t_Status} = '{tb.Quarto.manutencao["value"]}' THEN '{tb.Quarto.manutencao["view"]}'
-
-                END as 'estado'
-
-            FROM
-                
-                {tb.Quarto.tabela}
-
-			WHERE {tb.Quarto.n_Id} = {quartoId}
-        
-        """)
-
-		self.fp.flt_Quarto.AddItem(
+		self.vp.flt_Quarto.AddItem(
 			
 				str(quartoId),
 				self.ent_NomeQuarto.get().strip()
 
-		).dados = dados[0]
+		).dados = Banco.GetQuartos(quartoId)[0]
 
 		self.F_NovoQuarto.destroy()
 

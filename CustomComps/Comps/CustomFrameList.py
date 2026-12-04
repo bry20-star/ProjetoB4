@@ -24,7 +24,6 @@ class CustomFrameList(tk.Frame):
         self.lb_Coluna_bg = Config.tema.primario
         self.itemColor1 = Config.tema.primario
         self.itemColor2 = Config.tema.segundario
-        self.itemCellClickColor = "red"
 
         self.linhaAtual: CustomFrameListItem = None
         self.linhaAnterio: CustomFrameListItem = None
@@ -212,6 +211,8 @@ class CustomFrameList(tk.Frame):
     #--------------------------------------------------\
 
     #-------------------------- metodos externos -------------------------------/
+
+    def SetDado(self): pass
 
     def AtualizarLinhas(self):
 

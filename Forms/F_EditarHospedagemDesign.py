@@ -16,14 +16,14 @@ class Form():
         # Frames
 
         self.frm_Conteudo = tk.Frame(self.F_Hospedagem)
-        self.frm_NomeQuarto = tk.Frame(self.frm_Conteudo)
+        self.frm_Quarto = tk.Frame(self.frm_Conteudo)
         self.frm_HospResponsavel = tk.Frame(self.frm_Conteudo)
         self.frm_Hosps = tk.Frame(self.frm_Conteudo)
         self.frm_CardHosp = tk.Frame(self.frm_Hosps)
 
         # Label
 
-        self.lb_NomeQuarto = tk.Label(self.frm_NomeQuarto)
+        self.lb_Quarto = tk.Label(self.frm_Quarto)
         self.lb_HospResponsavel = tk.Label(self.frm_HospResponsavel)
         self.lb_Hosps = tk.Label(self.frm_Hosps)
 
@@ -31,7 +31,7 @@ class Form():
         
         # ComboBox
 
-        self.cbb_NomeQuarto = cc.ComboBox(self.frm_NomeQuarto)
+        self.cbb_Quarto = cc.ComboBox(self.frm_Quarto)
         self.cbb_HospResponsavel = cc.ComboBox(self.frm_HospResponsavel)
         self.cbb_Hosp = cc.ComboBox(self.frm_CardHosp)
 
@@ -55,7 +55,7 @@ class Form():
         
         list_frm = (
             
-            self.frm_NomeQuarto, 
+            self.frm_Quarto, 
             self.frm_HospResponsavel,
             self.frm_Hosps
         )
@@ -73,7 +73,7 @@ class Form():
         
         list_lb = (
             
-            ("Quarto", self.lb_NomeQuarto),
+            ("Quarto", self.lb_Quarto),
             ("Hóspede Responsavel", self.lb_HospResponsavel),
             ("Hóspedes", self.lb_Hosps)
 
@@ -91,7 +91,7 @@ class Form():
 
         list_comps = (
             
-            ("", self.cbb_NomeQuarto), 
+            ("", self.cbb_Quarto), 
             ("", self.cbb_HospResponsavel),
         )
 
@@ -105,6 +105,7 @@ class Form():
 
         self.btn_Confirmar.config(text="Confirmar")
         self.btn_Confirmar.pack(fill="both", expand=True)
+        self.btn_Confirmar.config(command= lambda: self.Click_btn_Confirmar())
         Style.Button.Hide(self.btn_Confirmar)
         
         #
@@ -113,6 +114,7 @@ class Form():
 
         self.btn_AddHosp.pack(side="bottom", fill="x")
         self.btn_AddHosp.config(text="Add")
+        self.btn_AddHosp.config(command= lambda: self.Click_btn_AddHosp())
         Style.Button.Flat(self.btn_AddHosp)
 
         #

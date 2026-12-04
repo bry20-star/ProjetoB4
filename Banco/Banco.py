@@ -1,4 +1,5 @@
 import sqlite3
+from Modelos.Tabelas import Tabelas as tb
 import os
 
 class Banco:
@@ -14,6 +15,92 @@ class Banco:
         connect.row_factory = sqlite3.Row
         return connect
 
+    def GetHospedagens(hospedagemId: int = None): 
+
+        where = f"tbhh.{tb.HospedesHospedagens.n_IdHospedagem} = tbhd.{tb.Hospedagens.n_Id} AND tbhh.{tb.HospedesHospedagens.b_Reseponsavel}"
+
+        if hospedagemId:
+
+            where = f"tbhd.{tb.Hospedagens.n_Id} = {hospedagemId} AND " + where 
+
+        hosdagens = Banco.DQL(f"""
+        
+            SELECT *    
+
+            FROM {tb.Hospedagens.tabela} as tbhd
+
+            INNER JOIN {tb.HospedesHospedagens.tabela} as tbhh ON tbhh.{tb.HospedesHospedagens.n_IdHospedagem} = tbhd.{tb.Hospedagens.n_Id}
+
+            INNER JOIN {tb.Hospedes.tabela} as tbh ON tbh.{tb.Hospedes.n_Id} = tbhh.{tb.HospedesHospedagens.n_IdHosp}
+
+            INNER JOIN {tb.Quarto.tabela} as tbq ON tbq.{tb.Quarto.n_Id} = tbhd.{tb.Hospedagens.n_IdQuarto}
+
+            WHERE {where}
+
+        """)
+
+        return hosdagens
+
+    def GetQuartos(idQuarto: int = None):
+
+        where = f"{tb.Quarto.b_Ativo}"
+
+        if idQuarto:
+
+            where = f"{tb.Quarto.n_Id} = {idQuarto} AND " + where
+
+        quartos = Banco.DQL(f"""
+        
+            SELECT *,
+
+                CASE 
+
+                    WHEN {tb.Quarto.t_Tipo} = ? THEN ?
+                    WHEN {tb.Quarto.t_Tipo} = ? THEN ?
+                    WHEN {tb.Quarto.t_Tipo} = ? THEN ?
+
+                END as 'tipo',
+
+                CASE 
+
+                    WHEN {tb.Quarto.t_Status} = ? THEN ?
+                    WHEN {tb.Quarto.t_Status} = ? THEN ?
+                    WHEN {tb.Quarto.t_Status} = ? THEN ?
+
+                END as 'status'
+
+            FROM {tb.Quarto.tabela} 
+
+            WHERE {where}
+        
+        """, 
+        
+            valores=(
+                
+                tb.Quarto.standard["value"],
+                tb.Quarto.standard["view"],
+
+                tb.Quarto.luxo["value"],
+                tb.Quarto.luxo["view"],
+
+                tb.Quarto.suite["value"],
+                tb.Quarto.suite["view"],
+
+                tb.Quarto.disponivel["value"],
+                tb.Quarto.disponivel["view"],
+
+                tb.Quarto.oculpado["value"],
+                tb.Quarto.oculpado["view"],
+
+                tb.Quarto.manutencao["value"],
+                tb.Quarto.manutencao["view"],
+
+            )
+        
+        )
+
+        return quartos
+
     @staticmethod
     def DML(query: str):
         
@@ -23,12 +110,20 @@ class Banco:
             curso.execute(query)
 
     @staticmethod
-    def DQL(query: str):
+    def DQL(query: str, valores = None):
 
         with Banco.__ConnectionBanco() as conexao:
-
+            
             curso = conexao.cursor()
-            curso.execute(query)
+
+            if valores == None:
+
+                curso.execute(query)
+
+            else:
+
+                curso.execute(query, valores)
+
             return curso.fetchall()
 
     @staticmethod
@@ -57,7 +152,7 @@ class Banco:
             conexao.commit()
 
     @staticmethod
-    def GetDado(tabela: str, idKey: str = "", dadoÌd: int = -1, paramsKey: str = "", params: str = ""):
+    def GetDados(tabela: str, idKey: str = "", dadoÌd: int = -1, params: dict = None):
 
         with Banco.__ConnectionBanco() as conexao:
 
@@ -68,10 +163,11 @@ class Banco:
                 cmd = f"SELECT * FROM {tabela} WHERE {idKey} = ?"
                 valor = (dadoÌd,)
 
-            elif paramsKey != "":
+            elif params:
 
-                cmd = f"SELECT * FROM {tabela} WHERE {paramsKey} = ?"
-                valor = (params,)
+                listKeys = " = ? AND ".join(params.keys()) + " = ?"
+                cmd = f"SELECT * FROM {tabela} WHERE {listKeys}"
+                valor = tuple(params.values())
 
             try:
 
