@@ -1,0 +1,136 @@
+
+#importações
+
+import tkinter  as tk
+from Styles.Style import Style
+from CustomComps.CustomComps import CustomComps as cc
+
+class Form():
+
+    def InicializarComponentes(self, master):
+
+        # Janela de reserva
+
+        self.F_Hospedagem = tk.Toplevel(master)
+
+        # Frames
+
+        self.frm_Conteudo = tk.Frame(self.F_Hospedagem)
+        self.frm_Quarto = tk.Frame(self.frm_Conteudo)
+        self.frm_HospResponsavel = tk.Frame(self.frm_Conteudo)
+        self.frm_Hosps = tk.Frame(self.frm_Conteudo)
+        self.frm_CardHosp = None
+        self.frm_HospsButton = None
+        self.frm_HospResponsavel = tk.Frame(self.frm_Conteudo)
+        self.frm_Hosps = tk.Frame(self.frm_Conteudo)
+        self.frm_CardHosp = tk.Frame(self.frm_Hosps)
+
+        # Label
+
+        self.lb_Quarto = tk.Label(self.frm_Quarto)
+        self.lb_HospResponsavel = tk.Label(self.frm_HospResponsavel)
+        self.lb_Hosps = tk.Label(self.frm_Hosps)
+
+        # Entry
+        
+        # ComboBox
+
+        self.cbb_Quarto = cc.ComboBox(self.frm_Quarto)
+        self.cbb_HospResponsavel = cc.ComboBox(self.frm_HospResponsavel)
+        self.cbb_Hosp = None
+
+        # Button
+
+        self.btn_Confirmar = tk.Button(self.frm_Conteudo)
+        self.btn_AddHosp = tk.Button(self.frm_Hosps)
+       
+    #------------------------- Componente Janela --------------------------------------------------/
+        
+        #
+        # frm_Conteudo
+        #
+
+        self.frm_Conteudo.pack(fill="both", expand= True)
+        Style.Frame.Base(self.frm_Conteudo)
+
+        #
+        # Componentes Multiplos - Frames
+        #
+        
+        list_frm = (
+            
+            self.frm_Quarto, 
+            self.frm_HospResponsavel,
+            self.frm_Hosps
+        )
+
+        for frm in list_frm:
+
+            frm.config(height=80)
+            if frm != self.frm_Hosps:  frm.pack_propagate(False)
+            frm.pack(side="top", fill="x")
+            Style.Frame.Bord(frm)
+
+        #
+        # Componentes Multiplos - Label
+        #
+        
+        list_lb = (
+            
+            ("Quarto", self.lb_Quarto),
+            ("Hóspede Responsavel", self.lb_HospResponsavel),
+            ("Hóspedes", self.lb_Hosps)
+
+        )
+
+        for txt, lb in list_lb:
+
+            lb.config(text=txt)
+            lb.pack(anchor="w", padx=5, pady=(10, 0))
+            Style.Label.Hide(lb)
+
+        #
+        # Componentes Multiplos - Entry, Combobox, Button
+        #
+
+        list_comps = (
+            
+            ("", self.cbb_Quarto), 
+            ("", self.cbb_HospResponsavel),
+
+        )
+
+        for txt, comp in list_comps:
+
+            comp.pack(anchor="w", padx=5, pady=(0, 5))
+
+        self.btn_Confirmar.config(text="Confirmar")
+        self.btn_Confirmar.pack(fill="both", expand=True)
+        self.btn_Confirmar.config(command= lambda: self.Click_btn_Confirmar())
+        Style.Button.Hide(self.btn_Confirmar)
+
+        #
+        # btn_AddHosp
+        #
+
+        self.btn_AddHosp.config(text="Add")
+        self.btn_AddHosp.pack(side="bottom", fill="x", expand=True)
+        self.btn_AddHosp.config(command= lambda: self.Click_btn_AddHosp())
+        Style.Button.Flat(self.btn_AddHosp)
+
+        #
+        # F_Hospedagem
+        #
+
+        self.altura = 320
+        self.lagura = 400 
+        x = (self.F_Hospedagem.winfo_screenwidth() - self.lagura)//2
+        y = (self.F_Hospedagem.winfo_screenheight() - self.altura)//2
+        self.F_Hospedagem.title("Nova Hospedagem")
+        self.F_Hospedagem.geometry(f"{self.lagura}x{self.altura}+{x}+{y}")
+        self.F_Hospedagem.resizable(False, False)
+        self.F_Hospedagem.transient(master)
+        self.F_Hospedagem.grab_set()
+
+    #---------------------------------------------------------------------------\
+    
