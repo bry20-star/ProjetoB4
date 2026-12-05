@@ -7,6 +7,9 @@ from tkinter import messagebox
 from Banco.Banco import Banco
 from Modelos.Tabelas import Tabelas as tb
 from typing import TYPE_CHECKING
+import datetime
+from datetime import date
+
 
 if TYPE_CHECKING:
 
@@ -41,14 +44,47 @@ class V_Hospedagens(View):
                 self.flt_Hospedagem.AddItem(
                     
                     hospedagem[tb.Hospedagens.n_Id],
-                    hospedagem[tb.Quarto.t_Nome],
+                    hospedagem[tb.Quartos.t_Nome],
                     hospedagem[tb.Hospedes.t_Nome]
 
                 ).dados = hospedagem
 
         self.flt_Hospedagem.SetColuna(peso=2, colunaId=2)
 
-     #------------------------------- Hospedagens -----------------------------------------------------------------------------------------------------------------/
+    #------------------------------- Metodos -----------------------------------------------------------------------------------------------------------------/
+
+    def Click_btn_Checkout(self):
+
+        if len(self.flt_Hospedagem.listSelectLinhas) < 1: 
+
+            messagebox.showerror("Error", "Nenhuma Hospedagem selecionada")
+            return
+
+        if len(self.flt_Hospedagem.listSelectLinhas) > 1:
+
+            messagebox.showerror("Error", "Não pode fazer Checout com mais de uma hospedagem selecionada")
+            return
+
+        linhaAtual = self.flt_Hospedagem.listSelectLinhas[0]
+
+        if not messagebox.askyesno("Checkout", "Deseja fazer checkout?"): return
+
+        Banco.SetDado(
+        
+            tabela= tb.Hospedagens.tabela,
+            idKey= tb.Hospedagens.n_Id,
+            dadoId= linhaAtual.dados[tb.Hospedagens.n_Id],
+
+            dados={
+                
+                tb.Hospedagens.t_Status : tb.Hospedagens.inativo["value"],
+                tb.Hospedagens.t_DataSaida : date.today().strftime("%d/%m/%Y")
+
+            }
+
+        )
+
+        self.flt_Hospedagem.RemoveItem(linhaAtual)
 
     def KeyRelease_ent_BuscarHospedagem(self):
 
@@ -64,15 +100,7 @@ class V_Hospedagens(View):
 
             linha.pack(side="top", fill="x")
 
-        # from Modelos.Global import Global
-
-        # Global.BuscarEntry(
-            
-        #     ent=self.ent_BuscarHospedagem,
-        #     flt=self.flt_Hospedagem,
-        #     idCell=2
-            
-        # )
+        self.flt_Hospedagem.AtualizarLinhas()
 
     def Click_btn_EditarHospedagem(self):
 
@@ -117,13 +145,13 @@ class V_Hospedagens(View):
 
             Banco.SetDado(
                 
-                tabela= tb.Quarto.tabela,
-                idKey= tb.Quarto.n_Id,
+                tabela= tb.Quartos.tabela,
+                idKey= tb.Quartos.n_Id,
                 dadoId= linha.dados[tb.Hospedagens.n_IdQuarto],
 
                 dados={
                     
-                    tb.Quarto.t_Status : tb.Quarto.disponivel["value"]
+                    tb.Quartos.t_Status : tb.Quartos.disponivel["value"]
                     
                 }
 

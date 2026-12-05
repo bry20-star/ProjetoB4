@@ -31,17 +31,17 @@ class F_NovaHospedagem(Form):
 
         quartos = Banco.DQL(f"""
         
-            SELECT {tb.Quarto.t_Nome}, {tb.Quarto.n_Id}
+            SELECT {tb.Quartos.t_Nome}, {tb.Quartos.n_Id}
         
-            FROM {tb.Quarto.tabela}
+            FROM {tb.Quartos.tabela}
 
-            WHERE {tb.Quarto.b_Ativo} AND {tb.Quarto.t_Status} = ? 
+            WHERE {tb.Quartos.b_Ativo} AND {tb.Quartos.t_Status} = ? 
 
         """, 
         
             valores=(
             
-                tb.Quarto.disponivel["value"]
+                tb.Quartos.disponivel["value"]
 
             )
 
@@ -51,7 +51,7 @@ class F_NovaHospedagem(Form):
 
             for quarto in quartos:
 
-                self.cbb_Quarto.AddItem({ quarto[tb.Quarto.t_Nome] : quarto[tb.Quarto.n_Id] })
+                self.cbb_Quarto.AddItem({ quarto[tb.Quartos.t_Nome] : quarto[tb.Quartos.n_Id] })
 
         #-------------------------------------------------------------------------------------------------\
 
@@ -104,15 +104,15 @@ class F_NovaHospedagem(Form):
 
         quartos = Banco.DQL(f"""
         
-            SELECT {tb.Quarto.n_Cap}
+            SELECT {tb.Quartos.n_Cap}
 
-            FROM {tb.Quarto.tabela}
+            FROM {tb.Quartos.tabela}
 
-            WHERE {tb.Quarto.n_Id} = {self.cbb_Quarto.itemAtual.value}
+            WHERE {tb.Quartos.n_Id} = {self.cbb_Quarto.itemAtual.value}
 
         """)
 
-        if len(self.list_cbb_Hosp) + 1 > quartos[0][tb.Quarto.n_Cap]: 
+        if len(self.list_cbb_Hosp) + 1 > quartos[0][tb.Quartos.n_Cap]: 
             
             self.btn_AddHosp.pack_forget()
             return
@@ -211,13 +211,13 @@ class F_NovaHospedagem(Form):
 
         Banco.SetDado(
             
-            tabela= tb.Quarto.tabela,
-            idKey= tb.Quarto.n_Id,
+            tabela= tb.Quartos.tabela,
+            idKey= tb.Quartos.n_Id,
             dadoId= self.cbb_Quarto.itemAtual.value,
 
             dados={
                 
-                tb.Quarto.t_Status : tb.Quarto.oculpado["value"]
+                tb.Quartos.t_Status : tb.Quartos.oculpado["value"]
                 
             }
             
@@ -265,15 +265,15 @@ class F_NovaHospedagem(Form):
 
             quarto = Banco.GetDados(
                 
-                tabela= tb.Quarto.tabela,
-                idKey= tb.Quarto.n_Id,
+                tabela= tb.Quartos.tabela,
+                idKey= tb.Quartos.n_Id,
                 dadoÌd= cbb.itemAtual.value
                     
             )
 
             if quarto:
 
-                if quarto[0][tb.Quarto.n_Cap] < len(self.list_cbb_Hosp):
+                if quarto[0][tb.Quartos.n_Cap] < len(self.list_cbb_Hosp):
 
                     messagebox.showerror("Error", "Hóspedes além da capacidade do quarto")
                     passou = False

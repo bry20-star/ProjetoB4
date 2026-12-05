@@ -1,14 +1,11 @@
 
 #------------------ Tabelas --------------------------------------------------------------/
 
-import dis
-
-
 class Tabelas:
 
     #------------------- Usuario ---------------------------------------------------------------------------/
 
-    class Usuario:
+    class Usuarios:
 
         # tabela
 
@@ -23,6 +20,18 @@ class Tabelas:
         t_Senha = "t_SenhaUsuario"
             
     #---------------------------------------------------------------------\
+
+    #------------------ Funcionarios ---------------------------------------------------------------------------------------------/
+
+    class Funcionarios:
+
+        tabela = "tb_Funcionarios"
+
+        n_Id = "n_IdFuncionario"
+        t_Name = "t_NameFuncionario"
+        t_Senha = "t_SenhaFuncinario"
+
+    #--------------------------------------------------------------------------------------------\
 
     #--------------- Hospedes ----------------------------------------------------------/
 
@@ -48,7 +57,7 @@ class Tabelas:
 
     #------------------- quartos ----------------------------------/
 
-    class Quarto:
+    class Quartos:
 
         # tabela 
 
@@ -107,7 +116,7 @@ class Tabelas:
 
         oculpado = {
             
-            "view":"Oculpado",
+            "view":"Ocupado",
             "value":"O"
             
         }

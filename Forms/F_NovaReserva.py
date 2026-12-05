@@ -30,17 +30,17 @@ class F_NovaReserva(Form):
         
         quartos = Banco.DQL(f"""
         
-            SELECT {tb.Quarto.t_Nome}, {tb.Quarto.n_Id}
+            SELECT {tb.Quartos.t_Nome}, {tb.Quartos.n_Id}
         
-            FROM {tb.Quarto.tabela}
+            FROM {tb.Quartos.tabela}
 
-            WHERE {tb.Quarto.b_Ativo}       
+            WHERE {tb.Quartos.b_Ativo}       
 
         """)
 
         for quarto in quartos:
 
-            self.cbb_NomeQuarto.AddItem({ quarto[tb.Quarto.t_Nome] : quarto[tb.Quarto.n_Id] })
+            self.cbb_NomeQuarto.AddItem({ quarto[tb.Quartos.t_Nome] : quarto[tb.Quartos.n_Id] })
 
         hosps = Banco.DQL(f"""
         
@@ -85,8 +85,8 @@ class F_NovaReserva(Form):
 
         quarto = Banco.GetDados(
                 
-                tabela= tb.Quarto.tabela,
-                idKey= tb.Quarto.n_Id,
+                tabela= tb.Quartos.tabela,
+                idKey= tb.Quartos.n_Id,
                 dadoÌd= self.cbb_NomeQuarto.itemAtual.value
 
         )
@@ -140,7 +140,7 @@ class F_NovaReserva(Form):
         self.F_Reserva.geometry(f"{self.lagura}x{self.altura}+{x}+{y}")
 
         
-        if quarto[0][tb.Quarto.n_Cap] <= len(self.list_Hops): 
+        if quarto[0][tb.Quartos.n_Cap] <= len(self.list_Hops): 
             
             self.btn_AddHosp.pack_forget()
             return
@@ -173,13 +173,13 @@ class F_NovaReserva(Form):
 
         quarto = Banco.GetDados(
             
-            tabela= tb.Quarto.tabela,
-            idKey= tb.Quarto.n_Id,
+            tabela= tb.Quartos.tabela,
+            idKey= tb.Quartos.n_Id,
             dadoÌd= self.cbb_NomeQuarto.itemAtual.value
                 
         )
 
-        if len(self.list_Hops) > quarto[0][ tb.Quarto.n_Cap]:
+        if len(self.list_Hops) > quarto[0][ tb.Quartos.n_Cap]:
 
             messagebox.showerror("Error", f"Hóspedes alem da capacidade do quarto")
             if self.cbb_Hosp.winfo_exists(): self.cbb_Hosp.focus_set()
@@ -235,11 +235,19 @@ class F_NovaReserva(Form):
             
             FROM {tb.Reservas.tabela} as tbr
 
-            INNER JOIN {tb.Quarto.tabela} as tbq ON tbr.{tb.Reservas.n_IdQuarto} = tbq.{tb.Quarto.n_Id}
+            INNER JOIN {tb.Quartos.tabela} as tbq ON tbr.{tb.Reservas.n_IdQuarto} = tbq.{tb.Quartos.n_Id}
 
-            WHERE tbr.{tb.Reservas.n_IdQuarto} = {self.cbb_NomeQuarto.itemAtual.value}
+            WHERE tbr.{tb.Reservas.n_IdQuarto} = {self.cbb_NomeQuarto.itemAtual.value} AND tbr.{tb.Reservas.t_Status} = ?
 
-        """)
+        """,
+        
+            valores=(
+            
+                tb.Reservas.ativo["value"]
+
+            )
+
+        )
 
         if reservas:
             
@@ -358,7 +366,7 @@ class F_NovaReserva(Form):
             
             FROM {tb.Reservas.tabela} as tbr
 
-            INNER JOIN {tb.Quarto.tabela} as tbq ON tbr.{tb.Reservas.n_IdQuarto} = tbq.{tb.Quarto.n_Id}
+            INNER JOIN {tb.Quartos.tabela} as tbq ON tbr.{tb.Reservas.n_IdQuarto} = tbq.{tb.Quartos.n_Id}
         
             WHERE tbr.{tb.Reservas.n_Id} = {reservaId}
 

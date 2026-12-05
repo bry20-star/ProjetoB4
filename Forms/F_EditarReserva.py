@@ -31,19 +31,19 @@ class F_EditarReserva(Form):
         
         quartos = Banco.DQL(f""" 
         
-            SELECT {tb.Quarto.t_Nome}, {tb.Quarto.n_Id}
+            SELECT {tb.Quartos.t_Nome}, {tb.Quartos.n_Id}
 
-            FROM {tb.Quarto.tabela}
+            FROM {tb.Quartos.tabela}
 
-            WHERE {tb.Quarto.b_Ativo}
+            WHERE {tb.Quartos.b_Ativo}
         
         """)
 
         for quarto in quartos:
 
-            self.cbb_NomeQuarto.AddItem({quarto[tb.Quarto.t_Nome] : quarto[tb.Quarto.n_Id]})
+            self.cbb_NomeQuarto.AddItem({quarto[tb.Quartos.t_Nome] : quarto[tb.Quartos.n_Id]})
             
-        self.cbb_NomeQuarto.SetItem(self.itemSelecionado.dados[tb.Quarto.t_Nome])
+        self.cbb_NomeQuarto.SetItem(self.itemSelecionado.dados[tb.Quartos.t_Nome])
 
         # imcorporando text Box Mask
 
@@ -120,13 +120,13 @@ class F_EditarReserva(Form):
         
             SELECT *
 
-            FROM {tb.Quarto.tabela}
+            FROM {tb.Quartos.tabela}
 
-            WHERE {tb.Quarto.n_Id} == {self.cbb_NomeQuarto.itemAtual.value}
+            WHERE {tb.Quartos.n_Id} == {self.cbb_NomeQuarto.itemAtual.value}
 
         """)
 
-        if len(self.list_Hops) + 1 > quarto[0][tb.Quarto.n_Cap]: 
+        if len(self.list_Hops) + 1 > quarto[0][tb.Quartos.n_Cap]: 
             
             self.btn_AddHosp.pack_forget()
             return
@@ -253,13 +253,25 @@ class F_EditarReserva(Form):
         
             SELECT *
             
-            FROM { tb.Reservas.tabela } as tbr
+            FROM {tb.Reservas.tabela} as tbr
 
-            INNER JOIN { tb.Quarto.tabela } as tbq ON tbr.{ tb.Reservas.n_IdQuarto } = tbq.{ tb.Quarto.n_Id }
+            INNER JOIN {tb.Quartos.tabela} as tbq ON tbr.{tb.Reservas.n_IdQuarto} = tbq.{tb.Quartos.n_Id}
 
-            WHERE tbr.{tb.Reservas.n_IdQuarto} = {self.cbb_NomeQuarto.itemAtual.value}
+            WHERE
+            
+                tbr.{tb.Reservas.n_IdQuarto} = {self.cbb_NomeQuarto.itemAtual.value}
+                AND tbr.{tb.Reservas.t_Status} = ?
+                AND tbr.{tb.Reservas.n_Id} != {self.itemSelecionado.dados[tb.Reservas.n_Id]}
 
-        """)
+        """,
+        
+            valores=(
+            
+                tb.Reservas.ativo["value"]
+
+            )
+
+        )
 
         if reservas:
             
@@ -271,8 +283,6 @@ class F_EditarReserva(Form):
                 dataEntrada1 = date(int(dataEntrada1[2]), int(dataEntrada1[1]), int(dataEntrada1[0])) 
                 dataSaida1= date(int(dataSaida1[2]), int(dataSaida1[1]), int(dataSaida1[0]))
 
-                if dataEntrada == dataEntrada1 and dataSaida == dataSaida1: continue
-
                 if dataEntrada < dataSaida1 and dataSaida > dataEntrada1:
 
                     messagebox.showerror("Error", f"Quarto já reservado pra essas data: entrada {dataEntrada1} saida {dataSaida1}")
@@ -281,13 +291,13 @@ class F_EditarReserva(Form):
 
         quartos = Banco.GetDados(
             
-            tabela= tb.Quarto.tabela,
-            idKey= tb.Quarto.n_Id,
+            tabela= tb.Quartos.tabela,
+            idKey= tb.Quartos.n_Id,
             dadoÌd= self.cbb_NomeQuarto.itemAtual.value 
 
         )
 
-        if len(self.list_Hops) > quartos[0][ tb.Quarto.n_Cap]:
+        if len(self.list_Hops) > quartos[0][ tb.Quartos.n_Cap]:
 
             messagebox.showerror("Error", f"Hóspedes alem da capacidade do quarto")
             if self.cbb_Hosp.winfo_exists(): self.cbb_Hosp.focus_set()
@@ -410,7 +420,7 @@ class F_EditarReserva(Form):
             
             FROM {tb.Reservas.tabela} as tbr
 
-            INNER JOIN {tb.Quarto.tabela} as tbq ON tbr.{tb.Reservas.n_IdQuarto} = tbq.{tb.Quarto.n_Id}
+            INNER JOIN {tb.Quartos.tabela} as tbq ON tbr.{tb.Reservas.n_IdQuarto} = tbq.{tb.Quartos.n_Id}
         
             WHERE tbr.{tb.Reservas.n_Id} = {self.itemSelecionado.dados[tb.Reservas.n_Id]}
 

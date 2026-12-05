@@ -19,13 +19,13 @@ class F_principal(Form):
 
         self.InicializarComponentes()
 
-        if Login.nome:
+        if Login.conta:
 
             self.lb_LoginNome.config(text="Login - " + Login.nome )
 
         else:
 
-            self.lb_LoginNome.config(text="Login - ---")
+            self.fp.destroy()
 
         self.fp.mainloop()
 
@@ -33,12 +33,7 @@ class F_principal(Form):
 
     def FormAbrir_Click(self, f, pai = None):
 
-        if pai:
-
-            f(self.fp, pai)
-            return
-
-        f(self.fp, self)
+        f(self.fp, pai)
 
     def MostraFrame_Click(self, frame, txt):
 

@@ -149,4 +149,6 @@ class V_Hospedes(View):
 
             linha.pack(side="top", fill="x")
 
+        self.flt_Hospede.AtualizarLinhas()
+
 #------------------------------------------------------------------------------------------------------------\
