@@ -67,6 +67,15 @@ class Form():
         # Frame - Relatório
 
         self.frm_Relatorio = tk.Frame(self.frm_Conteudo)
+        self.frm_BarraSRelatorio = tk.Frame(self.frm_Relatorio)
+
+        # button
+
+        self.btn_Relatorio = tk.Button(self.frm_BarraSRelatorio)
+
+        # text
+
+        self.txt_Relatorio = tk.Text(self.frm_Relatorio)
 
         #--------------------------------------------------------------------\
 
@@ -220,6 +229,30 @@ class Form():
     #-------------------------------------------------------------------------------------------------\
 
     #----------------------- Componentes Relatorio ---------------------------------------------------------------------/
+
+        #
+        # frm_BarraSRelatorio
+        # 
+
+        self.frm_BarraSRelatorio.config(height=80)
+        self.frm_BarraSRelatorio.pack(side="top", fill="x")
+        Style.Frame.Bord(self.frm_BarraSRelatorio)
+
+        #
+        # btn_Relatorio
+        #
+
+        self.btn_Relatorio.config(text="Fazer Relatorio")
+        self.btn_Relatorio.config(command= lambda: self.Click_btn_Relatorio())
+        self.btn_Relatorio.pack(side="left", padx=5, pady=5)
+        Style.Button.Flat(self.btn_Relatorio)
+
+        #
+        # txt_Relatorio
+        #
+
+        self.txt_Relatorio.pack(fill="both", expand=True)
+        Style.Text.Flat(self.txt_Relatorio)
 
     #-----------------------------------------------------------------------------------------\
 

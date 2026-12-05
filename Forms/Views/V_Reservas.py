@@ -85,7 +85,102 @@ class V_Reservas(View):
         )
        
 
-     #--------------------- frame Reservas --------------------------------------------------------------------------------------------------------------------------/
+    #--------------------- Metodos --------------------------------------------------------------------------------------------------------------------------/
+
+    def Click_btn_Checkin(self):
+
+        if len(self.flt_Reserva.listSelectLinhas) < 1:
+
+            messagebox.showerror("Error", "Nennhuma reserva selecionada")
+            return
+
+        if len(self.flt_Reserva.listSelectLinhas) > 1:
+
+            messagebox.showerror("Error", "Não pode ter mais de uma reservas selecionada")
+            return
+
+        linhaAtual = self.flt_Reserva.listSelectLinhas[0]
+
+        Banco.SetDado(
+        
+            tabela= tb.Reservas.tabela,
+            idKey= tb.Reservas.n_Id,
+            dadoId= linhaAtual.dados[tb.Reservas.n_Id],
+
+            dados={
+            
+                tb.Reservas.t_Status : tb.Reservas.inativo["value"]    
+
+            }
+
+        )
+
+        Banco.SetDado(
+        
+            tabela= tb.Quartos.tabela,
+            idKey= tb.Quartos.n_Id,
+            dadoId= linhaAtual.dados[tb.Quartos.n_Id],
+
+            dados={
+            
+                tb.Quartos.t_Status : tb.Quartos.oculpado["value"]
+
+            }
+
+        )
+
+        hospedagensId = Banco.AddDado(
+        
+            tabela=tb.Hospedagens.tabela,
+
+            dados={
+            
+                tb.Hospedagens.t_DataEntrada : linhaAtual.dados[tb.Reservas.t_DataEntrda],
+                tb.Hospedagens.n_IdQuarto : linhaAtual.dados[tb.Reservas.n_IdQuarto],
+
+            }
+
+        )
+
+        hospsR = Banco.GetDados(
+            
+            tabela= tb.HospedesReservas.tabela,
+            
+            params={
+            
+                tb.HospedesReservas.n_IdReserva : linhaAtual.dados[tb.Reservas.n_Id]
+
+            }
+
+        )
+
+        for hospR in hospsR:
+
+            Banco.AddDado(
+            
+                tabela= tb.HospedesHospedagens.tabela,
+
+                dados={
+                
+                    tb.HospedesHospedagens.n_IdHosp : hospR[tb.HospedesReservas.n_IdHosp],
+                    tb.HospedesHospedagens.n_IdHospedagem : hospedagensId,
+                    tb.HospedesHospedagens.b_Reseponsavel : hospR[tb.HospedesReservas.b_Reseponsavel]
+
+                }
+
+            )
+
+        hospedagem = Banco.GetHospedagens(hospedagensId)[0]
+
+        self.fp.V_Hospedagens.flt_Hospedagem.AddItem(
+        
+            str(hospedagensId),
+            linhaAtual.dados[tb.Quartos.t_Nome],
+            hospedagem[tb.Hospedes.t_Nome]
+
+        ).dados = hospedagem
+
+        self.flt_Reserva.RemoveItem(linhaAtual)
 
     def Click_btn_ReservaEditar(self, form):
 

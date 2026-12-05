@@ -1,0 +1,30 @@
+RELATÓRIO DE OCUPAÇÃO - Accommodation Hotel
+Gerado em: 04/12/2026 23:12
+
+Total de quartos: 21
+Ocupado: 12
+Disponível: 8
+Manutenção: 1
+
+Quartos:
+- Quarto 11 (Luxo): Ocupado
+- Dataquarto109 (Luxo): Ocupado
+- Dentro (Suíte): Ocupado
+- Quarto124 (Luxo): Ocupado
+- Qual tó (Luxo): Ocupado
+- Blueroom46 (Luxo): Ocupado
+- Quarto 51 (Luxo): Ocupado
+- quibom (Luxo): Ocupado
+- Quarto Branco (Suíte): Ocupado
+- Quarto Preto (Luxo): Ocupado
+- Quarto 17 (Standard): Ocupado
+- Quarto 20 (Standard): Disponível
+- Quarto 19 (Standard): Disponível
+- quarto negro (Standard): Manutenção
+- Den (Standard): Disponível
+- Boiler Room Goat (Standard): Disponível
+- Quarto 23 (Standard): Disponível
+- Quarto 30 (Standard): Disponível
+- Quarto 32 (Standard): Disponível
+- Quarto 102 (Standard): Disponível
+- Quarto 37 (Standard): Ocupado

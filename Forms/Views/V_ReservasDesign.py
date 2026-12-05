@@ -7,12 +7,17 @@ from CustomComps.CustomComps import CustomComps as cc
 from Styles.Tema import Config
 from Forms.F_EditarReserva import F_EditarReserva
 from Forms.F_NovaReserva import F_NovaReserva
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+
+    from Forms.Views.V_Reservas import V_Reservas
 
 #----------------------- View --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------/
 
 class View():
     
-    def InicializarComponentes(self, master):
+    def InicializarComponentes(self: "V_Reservas", master):
 
         #------------------ Reservas ---------------------------------------------------/
 
@@ -31,6 +36,7 @@ class View():
         self.btn_ReservaNovo = tk.Button(self.frm_ReservaBotoes)
         self.btn_ReservaEditar = tk.Button(self.frm_ReservaBotoes)
         self.btn_ReservaRenomear = tk.Button(self.frm_ReservaBotoes) 
+        self.btn_Checkin = tk.Button(self.frm_ReservaBotoes)
 
         # Entry - Quarto
 
@@ -102,7 +108,6 @@ class View():
         self.btn_ReservaRenomear.pack(side="left", padx=10)
         self.btn_ReservaRenomear.config(command= lambda: self.Click_btn_ReservaRemover())
         Style.Button.Hide(self.btn_ReservaRenomear)
-
        
         #
         # btn_ReservaNovo
@@ -112,6 +117,15 @@ class View():
         self.btn_ReservaNovo.pack(side="left", padx=10)
         self.btn_ReservaNovo.config(command= lambda: self.fp.FormAbrir_Click(F_NovaReserva, self))
         Style.Button.Hide(self.btn_ReservaNovo)
+
+        #
+        # btn_Checkin
+        # 
+
+        self.btn_Checkin.config(text="Check-in")
+        self.btn_Checkin.config(command= lambda: self.Click_btn_Checkin())
+        self.btn_Checkin.pack(side="left", padx=10)
+        Style.Button.Hide(self.btn_Checkin)
 
         #
         # flt_Reservas
