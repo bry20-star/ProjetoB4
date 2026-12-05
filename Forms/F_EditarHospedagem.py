@@ -29,17 +29,17 @@ class F_EditarHospedagem(Form):
 
         quartos = Banco.DQL(f"""
         
-            SELECT {tb.Quarto.t_Nome}, {tb.Quarto.n_Id}    
+            SELECT {tb.Quartos.t_Nome}, {tb.Quartos.n_Id}    
 
-            FROM {tb.Quarto.tabela}
+            FROM {tb.Quartos.tabela}
 
-            WHERE {tb.Quarto.b_Ativo} AND {tb.Quarto.t_Status} = ? OR {tb.Quarto.n_Id} = ?
+            WHERE {tb.Quartos.b_Ativo} AND {tb.Quartos.t_Status} = ? OR {tb.Quartos.n_Id} = ?
 
         """,
         
             valores=(
                 
-                tb.Quarto.disponivel["value"],
+                tb.Quartos.disponivel["value"],
                 self.linhaAtual.dados[tb.Hospedagens.n_IdQuarto]
 
             )
@@ -50,7 +50,7 @@ class F_EditarHospedagem(Form):
 
             for quarto in quartos:
 
-                self.cbb_Quarto.AddItem({ quarto[tb.Quarto.t_Nome] : quarto[tb.Quarto.n_Id] })
+                self.cbb_Quarto.AddItem({ quarto[tb.Quartos.t_Nome] : quarto[tb.Quartos.n_Id] })
 
             self.cbb_Quarto.SetItem(self.linhaAtual.dados[tb.Hospedagens.n_IdQuarto])
 
@@ -128,13 +128,13 @@ class F_EditarHospedagem(Form):
         
             SELECT *
 
-            FROM {tb.Quarto.tabela}
+            FROM {tb.Quartos.tabela}
 
-            WHERE {tb.Quarto.n_Id} = {self.cbb_Quarto.itemAtual.value}
+            WHERE {tb.Quartos.n_Id} = {self.cbb_Quarto.itemAtual.value}
 
         """)
 
-        if len(self.list_cbb_Hosp) + 1 > quarto[0][tb.Quarto.n_Cap]: 
+        if len(self.list_cbb_Hosp) + 1 > quarto[0][tb.Quartos.n_Cap]: 
             
             self.btn_AddHosp.pack_forget()
             return
@@ -191,13 +191,13 @@ class F_EditarHospedagem(Form):
 
         Banco.SetDado(
             
-            tabela= tb.Quarto.tabela,
-            idKey= tb.Quarto.n_Id,
+            tabela= tb.Quartos.tabela,
+            idKey= tb.Quartos.n_Id,
             dadoId= self.linhaAtual.dados[tb.Hospedagens.n_IdQuarto],
 
             dados={
                 
-               tb.Quarto.t_Status : tb.Quarto.disponivel["value"]
+               tb.Quartos.t_Status : tb.Quartos.disponivel["value"]
                     
             }
 
@@ -205,13 +205,13 @@ class F_EditarHospedagem(Form):
 
         Banco.SetDado(
             
-            tabela= tb.Quarto.tabela,
-            idKey= tb.Quarto.n_Id,
+            tabela= tb.Quartos.tabela,
+            idKey= tb.Quartos.n_Id,
             dadoId= self.cbb_Quarto.itemAtual.value,
 
             dados={
                 
-                tb.Quarto.t_Status : tb.Quarto.oculpado["value"]
+                tb.Quartos.t_Status : tb.Quartos.oculpado["value"]
                
             }
             

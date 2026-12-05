@@ -26,17 +26,17 @@ class F_NovoQuarto(Form):
 
 		self.cbb_StatusQuarto.AddItem({
 		
-			tb.Quarto.disponivel["view"] : tb.Quarto.disponivel["value"],
-			tb.Quarto.oculpado["view"] : tb.Quarto.oculpado["value"],
-			tb.Quarto.manutencao["view"] : tb.Quarto.manutencao["value"]
+			tb.Quartos.disponivel["view"] : tb.Quartos.disponivel["value"],
+			tb.Quartos.oculpado["view"] : tb.Quartos.oculpado["value"],
+			tb.Quartos.manutencao["view"] : tb.Quartos.manutencao["value"]
 
 		})
 
 		self.cbb_TipoQuarto.AddItem({
 			
-			tb.Quarto.standard["view"] : tb.Quarto.standard["value"],	
-			tb.Quarto.luxo["view"] : tb.Quarto.luxo["value"],	
-			tb.Quarto.suite["view"] : tb.Quarto.suite["value"]	
+			tb.Quartos.standard["view"] : tb.Quartos.standard["value"],	
+			tb.Quartos.luxo["view"] : tb.Quartos.luxo["value"],	
+			tb.Quartos.suite["view"] : tb.Quartos.suite["value"]	
 		})
 
 		self.F_NovoQuarto.wait_window()
@@ -79,7 +79,7 @@ class F_NovoQuarto(Form):
 
 		for linha in self.vp.flt_Quarto.listLinhas:
 
-			if str(linha.dados[tb.Quarto.t_Nome]).replace(" ","").lower() == ent.get().replace(" ","").lower():
+			if str(linha.dados[tb.Quartos.t_Nome]).replace(" ","").lower() == ent.get().replace(" ","").lower():
 				
 				messagebox.showerror("Error", "Quarto já registrado com esse nome")
 				if ent.winfo_exists(): ent.focus_set()
@@ -87,11 +87,11 @@ class F_NovoQuarto(Form):
 
 		quartos = Banco.GetDados(
 		
-			tabela=tb.Quarto.tabela,
+			tabela=tb.Quartos.tabela,
 			
 			params={
 			
-				tb.Quarto.b_Ativo :False
+				tb.Quartos.b_Ativo :False
 				
 			}
 
@@ -101,25 +101,25 @@ class F_NovoQuarto(Form):
 
 			for quarto in quartos:
 
-				if str(quarto[tb.Quarto.t_Nome]).replace(" ", "").lower() != ent.get().replace(" ", "").lower(): continue
+				if str(quarto[tb.Quartos.t_Nome]).replace(" ", "").lower() != ent.get().replace(" ", "").lower(): continue
 
 				if not messagebox.askyesno("Error", "tem um quarto inativo com esse nome deseja reativalo?"): return
 
 				Banco.SetDado(
                 
-					tabela= tb.Quarto.tabela,    
-					idKey= tb.Quarto.n_Id,
-					dadoId= quarto[tb.Quarto.n_Id],
+					tabela= tb.Quartos.tabela,    
+					idKey= tb.Quartos.n_Id,
+					dadoId= quarto[tb.Quartos.n_Id],
 
 					dados={
                         
-						tb.Quarto.b_Ativo : True
+						tb.Quartos.b_Ativo : True
 
 					}
 
 				)
 
-				self.vp.flt_Quarto.AddItem(quarto[tb.Quarto.n_Id], quarto[tb.Quarto.t_Nome]).dados = Banco.GetQuartos(quarto[tb.Quarto.n_Id])[0]
+				self.vp.flt_Quarto.AddItem(quarto[tb.Quartos.n_Id], quarto[tb.Quartos.t_Nome]).dados = Banco.GetQuartos(quarto[tb.Quartos.n_Id])[0]
 
 				return
 
@@ -137,14 +137,14 @@ class F_NovoQuarto(Form):
 
 		quartoId = Banco.AddDado(
 			
-			tabela=tb.Quarto.tabela,
+			tabela=tb.Quartos.tabela,
 
 			dados={
 			
-				tb.Quarto.t_Nome: self.ent_NomeQuarto.get().strip(),
-				tb.Quarto.t_Status: self.cbb_StatusQuarto.itemAtual.value,
-				tb.Quarto.t_Tipo: self.cbb_TipoQuarto.itemAtual.value,
-				tb.Quarto.n_Cap: self.nud_CapQuarto._value
+				tb.Quartos.t_Nome: self.ent_NomeQuarto.get().strip(),
+				tb.Quartos.t_Status: self.cbb_StatusQuarto.itemAtual.value,
+				tb.Quartos.t_Tipo: self.cbb_TipoQuarto.itemAtual.value,
+				tb.Quartos.n_Cap: self.nud_CapQuarto._value
 
 			}
 		)

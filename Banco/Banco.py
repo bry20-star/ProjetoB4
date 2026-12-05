@@ -15,6 +15,7 @@ class Banco:
         connect.row_factory = sqlite3.Row
         return connect
 
+    @staticmethod
     def GetHospedagens(hospedagemId: int = None): 
 
         where = f"tbhh.{tb.HospedesHospedagens.n_IdHospedagem} = tbhd.{tb.Hospedagens.n_Id} AND tbhh.{tb.HospedesHospedagens.b_Reseponsavel}"
@@ -33,7 +34,7 @@ class Banco:
 
             INNER JOIN {tb.Hospedes.tabela} as tbh ON tbh.{tb.Hospedes.n_Id} = tbhh.{tb.HospedesHospedagens.n_IdHosp}
 
-            INNER JOIN {tb.Quarto.tabela} as tbq ON tbq.{tb.Quarto.n_Id} = tbhd.{tb.Hospedagens.n_IdQuarto}
+            INNER JOIN {tb.Quartos.tabela} as tbq ON tbq.{tb.Quartos.n_Id} = tbhd.{tb.Hospedagens.n_IdQuarto}
 
             WHERE {where}
 
@@ -41,13 +42,14 @@ class Banco:
 
         return hosdagens
 
+    @staticmethod
     def GetQuartos(idQuarto: int = None):
 
-        where = f"{tb.Quarto.b_Ativo}"
+        where = f"{tb.Quartos.b_Ativo}"
 
         if idQuarto:
 
-            where = f"{tb.Quarto.n_Id} = {idQuarto} AND " + where
+            where = f"{tb.Quartos.n_Id} = {idQuarto} AND " + where
 
         quartos = Banco.DQL(f"""
         
@@ -55,21 +57,21 @@ class Banco:
 
                 CASE 
 
-                    WHEN {tb.Quarto.t_Tipo} = ? THEN ?
-                    WHEN {tb.Quarto.t_Tipo} = ? THEN ?
-                    WHEN {tb.Quarto.t_Tipo} = ? THEN ?
+                    WHEN {tb.Quartos.t_Tipo} = ? THEN ?
+                    WHEN {tb.Quartos.t_Tipo} = ? THEN ?
+                    WHEN {tb.Quartos.t_Tipo} = ? THEN ?
 
                 END as 'tipo',
 
                 CASE 
 
-                    WHEN {tb.Quarto.t_Status} = ? THEN ?
-                    WHEN {tb.Quarto.t_Status} = ? THEN ?
-                    WHEN {tb.Quarto.t_Status} = ? THEN ?
+                    WHEN {tb.Quartos.t_Status} = ? THEN ?
+                    WHEN {tb.Quartos.t_Status} = ? THEN ?
+                    WHEN {tb.Quartos.t_Status} = ? THEN ?
 
                 END as 'status'
 
-            FROM {tb.Quarto.tabela} 
+            FROM {tb.Quartos.tabela} 
 
             WHERE {where}
         
@@ -77,23 +79,23 @@ class Banco:
         
             valores=(
                 
-                tb.Quarto.standard["value"],
-                tb.Quarto.standard["view"],
+                tb.Quartos.standard["value"],
+                tb.Quartos.standard["view"],
 
-                tb.Quarto.luxo["value"],
-                tb.Quarto.luxo["view"],
+                tb.Quartos.luxo["value"],
+                tb.Quartos.luxo["view"],
 
-                tb.Quarto.suite["value"],
-                tb.Quarto.suite["view"],
+                tb.Quartos.suite["value"],
+                tb.Quartos.suite["view"],
 
-                tb.Quarto.disponivel["value"],
-                tb.Quarto.disponivel["view"],
+                tb.Quartos.disponivel["value"],
+                tb.Quartos.disponivel["view"],
 
-                tb.Quarto.oculpado["value"],
-                tb.Quarto.oculpado["view"],
+                tb.Quartos.oculpado["value"],
+                tb.Quartos.oculpado["view"],
 
-                tb.Quarto.manutencao["value"],
-                tb.Quarto.manutencao["view"],
+                tb.Quartos.manutencao["value"],
+                tb.Quartos.manutencao["view"],
 
             )
         

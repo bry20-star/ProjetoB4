@@ -8,22 +8,22 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     
-    from Forms.F_Principal import F_principal
+    from Forms.Views.V_Hospedes import V_Hospedes
 
 #--------------------------------- F_HospedeObs --------------------------------------------------------------------------------------------------------------------------------------------/
  
 class F_HospedeObs(Form):
 
-    def __init__(self, master, fp: "F_principal"):
+    def __init__(self, master, vp: "V_Hospedes"):
        
         self.InicializarComponentes(master)
 
-        self.fp = fp
-        self.itemAtual = self.fp.flt_Hospede.linhaAtual
+        self.vp = vp
+        self.linhaAtual = self.vp.flt_Hospede.listSelectLinhas[0]
 
-        if fp.flt_Hospede.linhaAtual.dados[tb.Hospedes.t_Obs]:
+        if vp.flt_Hospede.linhaAtual.dados[tb.Hospedes.t_Obs]:
 
-            self.txt_HospObs.insert("1.0", fp.flt_Hospede.linhaAtual.dados[tb.Hospedes.t_Obs])
+            self.txt_HospObs.insert("1.0", vp.flt_Hospede.linhaAtual.dados[tb.Hospedes.t_Obs])
 
         self.F_HospObs.wait_window()
 
@@ -43,7 +43,7 @@ class F_HospedeObs(Form):
             
             tabela= tb.Hospedes.tabela,
             idKey= tb.Hospedes.n_Id,
-            dadoId= self.itemAtual.dados[tb.Hospedes.n_Id],
+            dadoId= self.linhaAtual.dados[tb.Hospedes.n_Id],
 
             dados = {
             
@@ -53,19 +53,19 @@ class F_HospedeObs(Form):
 
         )
 
-        dados = Banco.DQL(f"""
+        hosp = Banco.GetDados(
+        
+            tabela= tb.Hospedes.tabela,
 
-            SELECT *
-                    
-                FROM 
+            params={
+                
+                tb.Hospedes.n_Id : self.linhaAtual.dados[tb.Hospedes.n_Id]
+                
+            }
 
-                    {tb.Hospedes.tabela} as 'tbh'
+        )[0]
 
-				WHERE {tb.Hospedes.n_Id} = {self.itemAtual.dados[tb.Hospedes.n_Id]}
-                    
-        """)
-
-        self.itemAtual.dados = dados[0]
+        self.linhaAtual.dados = hosp
 
         self.F_HospObs.destroy()
 

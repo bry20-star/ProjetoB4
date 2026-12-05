@@ -32,7 +32,7 @@ class V_Reservas(View):
             
             FROM {tb.Reservas.tabela} as tbr
 
-            INNER JOIN {tb.Quarto.tabela} as tbq ON tbr.{tb.Reservas.n_IdQuarto} = tbq.{tb.Quarto.n_Id}
+            INNER JOIN {tb.Quartos.tabela} as tbq ON tbr.{tb.Reservas.n_IdQuarto} = tbq.{tb.Quartos.n_Id}
 
             WHERE tbr.{tb.Reservas.t_Status} = ?
 
@@ -45,7 +45,6 @@ class V_Reservas(View):
             )
 
         )
-
 
         for reserva in reservas:
 
@@ -64,7 +63,7 @@ class V_Reservas(View):
             self.flt_Reserva.AddItem(
                 
                 reserva[ tb.Reservas.n_Id ],
-                reserva[ tb.Quarto.t_Nome ],
+                reserva[ tb.Quartos.t_Nome ],
                 reserva[ tb.Reservas.t_DataEntrda ],
                 reserva[ tb.Reservas.t_DataSaida ],
                 hosp[0][tb.Hospedes.t_Nome] if hosp else "---"

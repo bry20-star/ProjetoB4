@@ -36,6 +36,7 @@ class View():
         self.btn_EditarHospedagem = tk.Button(self.frm_BotoesHospedagem)
         self.btn_RemoverHospedagem = tk.Button(self.frm_BotoesHospedagem)
         self.btn_NovoHospedagem = tk.Button(self.frm_BotoesHospedagem)
+        self.btn_Checkout = tk.Button(self.frm_BotoesHospedagem)
 
         # ComboBox 
 
@@ -109,6 +110,16 @@ class View():
         self.btn_NovoHospedagem.config(command=lambda: self.fp.FormAbrir_Click(F_NovaHospedagem, self))
         self.btn_NovoHospedagem.pack(side="left", padx=10) 
         Style.Button.Hide(self.btn_NovoHospedagem)
+
+        #
+        # btn_Checkout
+        #
+
+        self.btn_Checkout.config(text="Checkout")
+        self.btn_Checkout.config(command= lambda: self.Click_btn_Checkout())
+        self.btn_Checkout.pack(side="left", padx=10)
+        Style.Button.Hide(self.btn_Checkout)
+
 
         # cbb_FiltraHospedagem
 

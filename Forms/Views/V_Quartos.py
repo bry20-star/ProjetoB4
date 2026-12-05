@@ -31,7 +31,7 @@ class V_Quartos(View):
 
         for quarto in quartos:
 
-            linha = self.flt_Quarto.AddItem(quarto[tb.Quarto.n_Id], quarto[tb.Quarto.t_Nome])
+            linha = self.flt_Quarto.AddItem(quarto[tb.Quartos.n_Id], quarto[tb.Quartos.t_Nome])
             linha.dados = quarto
 
         self.flt_Quarto.SetColuna(colunaId=0, peso=1)
@@ -43,9 +43,9 @@ class V_Quartos(View):
 
             lambda: self.cbb_QuartoStatus.AddItem({
         
-                tb.Quarto.disponivel["view"] : tb.Quarto.disponivel["value"], 
-                tb.Quarto.oculpado["view"] : tb.Quarto.oculpado["value"], 
-                tb.Quarto.manutencao["view"] : tb.Quarto.manutencao["value"]
+                tb.Quartos.disponivel["view"] : tb.Quartos.disponivel["value"], 
+                tb.Quartos.oculpado["view"] : tb.Quartos.oculpado["value"], 
+                tb.Quartos.manutencao["view"] : tb.Quartos.manutencao["value"]
             
             })
 
@@ -55,9 +55,9 @@ class V_Quartos(View):
             
             lambda: self.cbb_QuartoTipo.AddItem({
         
-                tb.Quarto.standard["view"] : tb.Quarto.standard["value"], 
-                tb.Quarto.luxo["view"] : tb.Quarto.luxo["value"], 
-                tb.Quarto.suite["view"] : tb.Quarto.suite["value"]
+                tb.Quartos.standard["view"] : tb.Quartos.standard["value"], 
+                tb.Quartos.luxo["view"] : tb.Quartos.luxo["value"], 
+                tb.Quartos.suite["view"] : tb.Quartos.suite["value"]
             
             })
 
@@ -71,9 +71,9 @@ class V_Quartos(View):
             
                 "Todos": "All",
                 "Populares" : "rank",
-                tb.Quarto.disponivel["view"] : tb.Quarto.disponivel["value"], 
-                tb.Quarto.oculpado["view"] : tb.Quarto.oculpado["value"], 
-                tb.Quarto.manutencao["view"] : tb.Quarto.manutencao["value"]
+                tb.Quartos.disponivel["view"] : tb.Quartos.disponivel["value"], 
+                tb.Quartos.oculpado["view"] : tb.Quartos.oculpado["value"], 
+                tb.Quartos.manutencao["view"] : tb.Quartos.manutencao["value"]
             
             })
 
@@ -107,7 +107,7 @@ class V_Quartos(View):
 
                     FROM {tb.Hospedagens.tabela}
 
-                    WHERE {tb.Hospedagens.n_IdQuarto} = {linha.dados[tb.Quarto.n_Id]}
+                    WHERE {tb.Hospedagens.n_IdQuarto} = {linha.dados[tb.Quartos.n_Id]}
 
 
                 """)
@@ -124,7 +124,7 @@ class V_Quartos(View):
 
             for item in self.flt_Quarto.listLinhas:
 
-                if item.dados[tb.Quarto.t_Status] == status:
+                if item.dados[tb.Quartos.t_Status] == status:
 
                     item.pack(fill="x", expand=True)
 
@@ -139,17 +139,17 @@ class V_Quartos(View):
 
         self.ent_QuartoId.config(state="normal")
         self.ent_QuartoId.delete(0, tk.END)
-        self.ent_QuartoId.insert(0, linhaAtual.dados[tb.Quarto.n_Id])
+        self.ent_QuartoId.insert(0, linhaAtual.dados[tb.Quartos.n_Id])
         self.ent_QuartoId.config(state="readonly")
 
         self.ent_QuartoNome.delete(0, tk.END)
-        self.ent_QuartoNome.insert(0, linhaAtual.dados[tb.Quarto.t_Nome])
+        self.ent_QuartoNome.insert(0, linhaAtual.dados[tb.Quartos.t_Nome])
 
         self.cbb_QuartoStatus.SetItem(linhaAtual.dados["status"])
         self.cbb_QuartoTipo.SetItem(linhaAtual.dados["tipo"])
 
         self.nud_QuartoCap.SetValueMin(1)
-        self.nud_QuartoCap.SetValue(linhaAtual.dados[tb.Quarto.n_Cap])  
+        self.nud_QuartoCap.SetValue(linhaAtual.dados[tb.Quartos.n_Cap])  
 
         hospedagens = Banco.DQL(f"""
                 
@@ -159,7 +159,7 @@ class V_Quartos(View):
 
             INNER JOIN {tb.Hospedagens.tabela} as tbhd ON tbhd.{tb.Hospedagens.n_Id} = tbhh.{tb.HospedesHospedagens.n_IdHospedagem}
 
-            WHERE tbhd.{tb.Hospedagens.n_IdQuarto} = {linhaAtual.dados[tb.Quarto.n_Id]} AND {tb.Hospedagens.t_Status} = ?
+            WHERE tbhd.{tb.Hospedagens.n_IdQuarto} = {linhaAtual.dados[tb.Quartos.n_Id]} AND {tb.Hospedagens.t_Status} = ?
 
 
         """,
@@ -180,7 +180,7 @@ class V_Quartos(View):
 
             INNER JOIN {tb.Reservas.tabela} as tbr ON tbr.{tb.Reservas.n_Id} = tbhr.{tb.HospedesReservas.n_IdReserva}
 
-            WHERE tbr.{tb.Reservas.n_IdQuarto} = {linhaAtual.dados[tb.Quarto.n_Id]} AND {tb.Reservas.t_Status} = ?
+            WHERE tbr.{tb.Reservas.n_IdQuarto} = {linhaAtual.dados[tb.Quartos.n_Id]} AND {tb.Reservas.t_Status} = ?
 
         """,
         
@@ -212,7 +212,7 @@ class V_Quartos(View):
         
         if maior:
 
-            if maior > linhaAtual.dados[tb.Quarto.n_Cap]: 
+            if maior > linhaAtual.dados[tb.Quartos.n_Cap]: 
             
                 messagebox.showerror("Error", "Quarto com hóspedes além da capacidade")
 
@@ -230,7 +230,7 @@ class V_Quartos(View):
 
         for item in self.flt_Quarto.listLinhas:
 
-            if buscar in str(item.dados[tb.Quarto.t_Nome]).replace(" ","").lower():
+            if buscar in str(item.dados[tb.Quartos.t_Nome]).replace(" ","").lower():
 
                 item.pack(fill="x", expand=True)
 
@@ -249,13 +249,13 @@ class V_Quartos(View):
 
             Banco.SetDado(
                 
-                tabela = tb.Quarto.tabela,
-                idKey = tb.Quarto.n_Id,
-                dadoId = quarto.dados[tb.Quarto.n_Id],
+                tabela = tb.Quartos.tabela,
+                idKey = tb.Quartos.n_Id,
+                dadoId = quarto.dados[tb.Quartos.n_Id],
 
                 dados = {
                     
-                    tb.Quarto.b_Ativo : False
+                    tb.Quartos.b_Ativo : False
                     
                 }
 
@@ -314,7 +314,7 @@ class V_Quartos(View):
 
         for item in self.flt_Quarto.listLinhas:
 
-            if str(item.dados[tb.Quarto.t_Nome]).replace(" ", "").lower() == ent.get().replace(" ", "").lower() and item.dados[tb.Quarto.n_Id] != int(self.ent_QuartoId.get()):
+            if str(item.dados[tb.Quartos.t_Nome]).replace(" ", "").lower() == ent.get().replace(" ", "").lower() and item.dados[tb.Quartos.n_Id] != int(self.ent_QuartoId.get()):
 
                 messagebox.showerror("Error", "Quarto já registrado com esse nome")
                 ent.focus_set()
@@ -322,11 +322,11 @@ class V_Quartos(View):
 
         quartos = Banco.GetDados(
         
-            tabela= tb.Quarto.tabela,
+            tabela= tb.Quartos.tabela,
             
             params={
             
-                tb.Quarto.b_Ativo : False 
+                tb.Quartos.b_Ativo : False 
 
             }
 
@@ -336,25 +336,25 @@ class V_Quartos(View):
 
             for quarto in quartos:
 
-                if str(quarto[tb.Quarto.t_Nome]).replace(" ", "").lower() != ent.get().replace(" ", "").lower(): continue
+                if str(quarto[tb.Quartos.t_Nome]).replace(" ", "").lower() != ent.get().replace(" ", "").lower(): continue
 
                 if not messagebox.askyesno("Error", "tem um quarto inativo com esse nome deseja reativalo?"): return
 
                 Banco.SetDado(
                 
-                    tabela= tb.Quarto.tabela,    
-                    idKey= tb.Quarto.n_Id,
-                    dadoId= quarto[tb.Quarto.n_Id],
+                    tabela= tb.Quartos.tabela,    
+                    idKey= tb.Quartos.n_Id,
+                    dadoId= quarto[tb.Quartos.n_Id],
 
                     dados={
                         
-                        tb.Quarto.b_Ativo : True
+                        tb.Quartos.b_Ativo : True
 
                     }
 
                 )
 
-                self.flt_Quarto.AddItem(quarto[tb.Quarto.n_Id], quarto[tb.Quarto.t_Nome]).dados = Banco.GetQuartos(quarto[tb.Quarto.n_Id])[0]
+                self.flt_Quarto.AddItem(quarto[tb.Quartos.n_Id], quarto[tb.Quartos.t_Nome]).dados = Banco.GetQuartos(quarto[tb.Quartos.n_Id])[0]
 
                 return
 
@@ -372,23 +372,23 @@ class V_Quartos(View):
 
         Banco.SetDado(
             
-            tabela=tb.Quarto.tabela,
-            dadoId= self.linhaAtual.dados[tb.Quarto.n_Id],
-            idKey=tb.Quarto.n_Id,
+            tabela=tb.Quartos.tabela,
+            dadoId= self.linhaAtual.dados[tb.Quartos.n_Id],
+            idKey=tb.Quartos.n_Id,
 
             dados={
                 
-                tb.Quarto.t_Nome:  self.ent_QuartoNome.get().strip(),
-                tb.Quarto.t_Status: self.cbb_QuartoStatus.itemAtual.value,
-                tb.Quarto.t_Tipo: self.cbb_QuartoTipo.itemAtual.value,
-                tb.Quarto.n_Cap: self.nud_QuartoCap._value
+                tb.Quartos.t_Nome:  self.ent_QuartoNome.get().strip(),
+                tb.Quartos.t_Status: self.cbb_QuartoStatus.itemAtual.value,
+                tb.Quartos.t_Tipo: self.cbb_QuartoTipo.itemAtual.value,
+                tb.Quartos.n_Cap: self.nud_QuartoCap._value
             }
 
         )
 
         self.linhaAtual.list_cells[1].config(text=self.ent_QuartoNome.get().strip())
 
-        self.linhaAtual.dados = Banco.GetQuartos(self.linhaAtual.dados[tb.Quarto.n_Id])[0]
+        self.linhaAtual.dados = Banco.GetQuartos(self.linhaAtual.dados[tb.Quartos.n_Id])[0]
 
         messagebox.showinfo("Salvor", "Quarto salvor com sucesso")
 
